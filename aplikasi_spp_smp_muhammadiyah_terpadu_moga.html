@@ -1,0 +1,2533 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem SPP - SMP Muhammadiyah Terpadu Moga</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printArea, #printArea * {
+                visibility: visible;
+            }
+            #printArea {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- APP WRAPPER -->
+    <div id="app" class="flex-1 flex flex-col">
+        <!-- Loader / Toast Notification Container -->
+        <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+        <!-- ==================== PAGE: LOGIN ==================== -->
+        <div id="page-login" class="flex-1 flex items-center justify-center p-4 bg-gradient-to-tr from-emerald-800 via-emerald-600 to-blue-700">
+            <div class="bg-white/95 backdrop-blur-sm p-8 rounded-2xl shadow-2xl w-full max-w-md border border-white/20 transition-all duration-300 transform">
+                <div class="text-center mb-6">
+                    <!-- Default SVG Logo Muhammadiyah style -->
+                    <div class="w-20 h-20 bg-emerald-600 rounded-full mx-auto flex items-center justify-center shadow-lg mb-3">
+                        <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-xl font-extrabold text-slate-800 tracking-tight">SMP Muhammadiyah Terpadu Moga</h2>
+                    <p class="text-xs text-slate-500 mt-1">Sistem Informasi Pembayaran SPP Mandiri</p>
+                    <p class="text-[10px] text-emerald-600 font-semibold mt-1">Jl. Raya Moga-Pulosari KM 02, Moga, Pemalang</p>
+                </div>
+
+                <form id="form-login" onsubmit="handleLogin(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Username</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+                                <i class="fa-solid fa-user text-sm"></i>
+                            </span>
+                            <input type="text" id="login-username" required class="w-full pl-10 pr-4 py-2.5 bg-slate-100 border border-transparent rounded-xl focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none text-sm transition" placeholder="Masukkan username">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Password</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+                                <i class="fa-solid fa-lock text-sm"></i>
+                            </span>
+                            <input type="password" id="login-password" required class="w-full pl-10 pr-10 py-2.5 bg-slate-100 border border-transparent rounded-xl focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none text-sm transition" placeholder="Masukkan password">
+                            <button type="button" onclick="togglePasswordVisibility('login-password')" class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-600">
+                                <i class="fa-solid fa-eye text-sm" id="eye-login-password"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-md shadow-emerald-600/20 hover:shadow-lg transition transform active:scale-95 text-sm flex items-center justify-center gap-2">
+                        <span>Masuk Aplikasi</span>
+                        <i class="fa-solid fa-right-to-bracket"></i>
+                    </button>
+                </form>
+
+                <div class="mt-6 pt-4 border-t border-slate-100 text-center">
+                    <span class="text-[10px] text-slate-400">© 2026 SMP Muhammadiyah Terpadu Moga. All rights reserved.</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== MAIN WORKSPACE (After Login) ==================== -->
+        <div id="workspace" class="hidden flex-1 flex flex-col md:flex-row min-h-screen">
+            
+            <!-- SIDEBAR -->
+            <aside id="sidebar" class="bg-slate-900 text-slate-300 w-full md:w-64 flex-shrink-0 flex flex-col border-r border-slate-800 transition-all duration-300">
+                <!-- Sidebar Header / Logo -->
+                <div class="p-4 bg-slate-950 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 bg-emerald-600 rounded-lg flex items-center justify-center text-white font-bold text-lg" id="sidebar-logo-container">
+                            M
+                        </div>
+                        <div>
+                            <h1 class="text-sm font-bold text-white tracking-wide">SMP MUH MOGA</h1>
+                            <p class="text-[9px] text-emerald-400 font-medium">Sistem Pembayaran SPP</p>
+                        </div>
+                    </div>
+                    <!-- Mobile Hamburger Toggle Menu -->
+                    <button class="md:hidden text-white focus:outline-none" onclick="toggleMobileSidebar()">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+
+                <!-- User Info -->
+                <div class="p-4 bg-slate-900 border-b border-slate-800 flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold" id="user-avatar">
+                        U
+                    </div>
+                    <div>
+                        <div class="text-sm font-semibold text-white truncate" id="user-display-name">Operator TU</div>
+                        <span class="inline-block bg-slate-800 text-emerald-400 text-[10px] px-2 py-0.5 rounded-full font-semibold uppercase tracking-wider" id="user-display-role">Operator</span>
+                    </div>
+                </div>
+
+                <!-- Sidebar Navigation Menu -->
+                <nav id="sidebar-menu" class="flex-1 p-3 space-y-1 overflow-y-auto max-h-[calc(100vh-180px)]">
+                    <!-- Menu items will be injected and switched visually -->
+                    <button onclick="switchTab('dashboard')" id="nav-dashboard" class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium rounded-xl transition-all duration-200 text-slate-400 hover:bg-slate-800 hover:text-white">
+                        <i class="fa-solid fa-chart-pie w-5 text-center"></i> <span>Dashboard</span>
+                    </button>
+                    <button onclick="switchTab('siswa')" id="nav-siswa" class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium rounded-xl transition-all duration-200 text-slate-400 hover:bg-slate-800 hover:text-white">
+                        <i class="fa-solid fa-user-graduate w-5 text-center"></i> <span>Data Siswa</span>
+                    </button>
+                    <button onclick="switchTab('biayapp')" id="nav-biayapp" class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium rounded-xl transition-all duration-200 text-slate-400 hover:bg-slate-800 hover:text-white admin-only">
+                        <i class="fa-solid fa-tags w-5 text-center"></i> <span>Master Biaya SPP</span>
+                    </button>
+                    <button onclick="switchTab('pembayaran')" id="nav-pembayaran" class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium rounded-xl transition-all duration-200 text-slate-400 hover:bg-slate-800 hover:text-white">
+                        <i class="fa-solid fa-cash-register w-5 text-center"></i> <span>Entri Pembayaran</span>
+                    </button>
+                    <button onclick="switchTab('kartu')" id="nav-kartu" class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium rounded-xl transition-all duration-200 text-slate-400 hover:bg-slate-800 hover:text-white">
+                        <i class="fa-solid fa-id-card w-5 text-center"></i> <span>Kartu SPP Siswa</span>
+                    </button>
+                    <button onclick="switchTab('laporan')" id="nav-laporan" class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium rounded-xl transition-all duration-200 text-slate-400 hover:bg-slate-800 hover:text-white">
+                        <i class="fa-solid fa-file-invoice-dollar w-5 text-center"></i> <span>Laporan Keuangan</span>
+                    </button>
+                    <button onclick="switchTab('tahunpelajaran')" id="nav-tahunpelajaran" class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium rounded-xl transition-all duration-200 text-slate-400 hover:bg-slate-800 hover:text-white admin-only">
+                        <i class="fa-solid fa-calendar-days w-5 text-center"></i> <span>Tahun Pelajaran</span>
+                    </button>
+                    <button onclick="switchTab('users')" id="nav-users" class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium rounded-xl transition-all duration-200 text-slate-400 hover:bg-slate-800 hover:text-white admin-only">
+                        <i class="fa-solid fa-users-cog w-5 text-center"></i> <span>Manajemen Staf</span>
+                    </button>
+                    <button onclick="switchTab('backup')" id="nav-backup" class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium rounded-xl transition-all duration-200 text-slate-400 hover:bg-slate-800 hover:text-white admin-only">
+                        <i class="fa-solid fa-database w-5 text-center"></i> <span>Backup & Restore</span>
+                    </button>
+                    <button onclick="switchTab('logs')" id="nav-logs" class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium rounded-xl transition-all duration-200 text-slate-400 hover:bg-slate-800 hover:text-white">
+                        <i class="fa-solid fa-history w-5 text-center"></i> <span>Log Aktivitas</span>
+                    </button>
+                </nav>
+
+                <!-- Sidebar Footer / Logout -->
+                <div class="p-4 bg-slate-950 border-t border-slate-800 space-y-2">
+                    <div class="text-[10px] text-slate-500 text-center mb-1">
+                        Sesi berakhir dalam: <span id="session-timer" class="font-bold text-emerald-400">30:00</span>
+                    </div>
+                    <button onclick="handleLogout()" class="w-full py-2 bg-red-600/20 hover:bg-red-600 text-red-400 hover:text-white font-semibold rounded-lg text-xs transition duration-200 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-power-off"></i>
+                        <span>Keluar Sistem</span>
+                    </button>
+                </div>
+            </aside>
+
+            <!-- MAIN WORKSPACE CONTENT -->
+            <main class="flex-1 flex flex-col overflow-hidden">
+                <!-- TOP HEADER BAR -->
+                <header class="bg-white border-b border-slate-200 px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4 no-print">
+                    <div class="flex items-center gap-3">
+                        <button class="md:hidden text-slate-600" onclick="toggleMobileSidebar()">
+                            <i class="fa-solid fa-bars text-lg"></i>
+                        </button>
+                        <h2 class="text-lg font-bold text-slate-800" id="current-tab-title">Dashboard</h2>
+                    </div>
+                    <!-- Quick Global Search Bar -->
+                    <div class="w-full sm:w-auto flex items-center gap-2">
+                        <div class="relative w-full sm:w-64">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+                                <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                            </span>
+                            <input type="text" id="global-search-input" onkeyup="handleGlobalSearch(event)" placeholder="Cari Siswa (Nama/NIS/Kelas)..." class="w-full pl-9 pr-4 py-1.5 text-xs bg-slate-100 border border-slate-200 rounded-full focus:bg-white focus:border-emerald-500 focus:ring-1 focus:ring-emerald-200 outline-none transition">
+                        </div>
+                        <button onclick="handleGlobalSearchButton()" class="px-3 py-1.5 bg-emerald-600 text-white rounded-full text-xs font-semibold hover:bg-emerald-700 transition">Cari</button>
+                    </div>
+                </header>
+
+                <!-- SCROLLABLE PAGE CONTAINER -->
+                <div class="flex-1 overflow-y-auto p-4 sm:p-6" id="main-content-area">
+                    
+                    <!-- ==================== TAB: DASHBOARD ==================== -->
+                    <section id="tab-dashboard" class="space-y-6">
+                        <!-- Welcome Header -->
+                        <div class="bg-gradient-to-r from-emerald-600 to-blue-600 rounded-2xl p-6 text-white shadow-lg relative overflow-hidden">
+                            <div class="absolute -right-10 -bottom-10 opacity-10 text-white text-9xl">
+                                <i class="fa-solid fa-mosque"></i>
+                            </div>
+                            <h3 class="text-xl sm:text-2xl font-bold mb-1">Selamat Datang, <span id="dash-user-name">Operator</span>!</h3>
+                            <p class="text-xs sm:text-sm text-slate-100 max-w-2xl">Sistem SPP SMP Muhammadiyah Terpadu Moga membantu Anda memantau keuangan dan tunggakan siswa dengan akurat dan cepat.</p>
+                            <div class="mt-4 flex flex-wrap gap-2">
+                                <span class="bg-white/20 px-3 py-1 rounded-full text-xs font-semibold">Tahun Pelajaran Berjalan: <span class="text-yellow-300" id="dash-current-year">2026/2027</span></span>
+                            </div>
+                        </div>
+
+                        <!-- Statistics Grid -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                            <!-- Card 1 -->
+                            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+                                <div class="space-y-1">
+                                    <span class="text-[10px] uppercase font-bold tracking-wider text-slate-500">Siswa Aktif</span>
+                                    <div class="text-2xl font-extrabold text-slate-800" id="stat-siswa-aktif">0</div>
+                                </div>
+                                <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-xl">
+                                    <i class="fa-solid fa-users"></i>
+                                </div>
+                            </div>
+                            <!-- Card 2 -->
+                            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+                                <div class="space-y-1">
+                                    <span class="text-[10px] uppercase font-bold tracking-wider text-slate-500">Bayar Bulan Ini</span>
+                                    <div class="text-2xl font-extrabold text-emerald-600" id="stat-total-bayar">Rp 0</div>
+                                </div>
+                                <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-xl">
+                                    <i class="fa-solid fa-hand-holding-dollar"></i>
+                                </div>
+                            </div>
+                            <!-- Card 3 -->
+                            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+                                <div class="space-y-1">
+                                    <span class="text-[10px] uppercase font-bold tracking-wider text-slate-500">Siswa Lunas</span>
+                                    <div class="text-2xl font-extrabold text-green-600" id="stat-siswa-lunas">0</div>
+                                </div>
+                                <div class="w-12 h-12 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-xl">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                </div>
+                            </div>
+                            <!-- Card 4 -->
+                            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+                                <div class="space-y-1">
+                                    <span class="text-[10px] uppercase font-bold tracking-wider text-slate-500">Siswa Menunggak</span>
+                                    <div class="text-2xl font-extrabold text-red-600" id="stat-siswa-menunggak">0</div>
+                                </div>
+                                <div class="w-12 h-12 bg-red-100 text-red-600 rounded-full flex items-center justify-center text-xl">
+                                    <i class="fa-solid fa-triangle-exclamation"></i>
+                                </div>
+                            </div>
+                            <!-- Card 5 -->
+                            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+                                <div class="space-y-1">
+                                    <span class="text-[10px] uppercase font-bold tracking-wider text-slate-500">Estimasi Tunggakan</span>
+                                    <div class="text-2xl font-extrabold text-orange-600" id="stat-total-tunggakan">Rp 0</div>
+                                </div>
+                                <div class="w-12 h-12 bg-orange-100 text-orange-600 rounded-full flex items-center justify-center text-xl">
+                                    <i class="fa-solid fa-wallet"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Main Dashboard Grid -->
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                            <!-- Left: Recent Payments -->
+                            <div class="lg:col-span-2 bg-white rounded-xl border border-slate-200 shadow-sm flex flex-col">
+                                <div class="p-4 border-b border-slate-100 flex items-center justify-between">
+                                    <h4 class="font-bold text-slate-800 text-sm">Transaksi Pembayaran Terbaru</h4>
+                                    <button onclick="switchTab('pembayaran')" class="text-xs font-semibold text-emerald-600 hover:text-emerald-700">Entri Baru +</button>
+                                </div>
+                                <div class="p-4 overflow-x-auto flex-1">
+                                    <table class="w-full text-xs text-left">
+                                        <thead>
+                                            <tr class="text-slate-400 border-b border-slate-100">
+                                                <th class="py-2">No. Transaksi</th>
+                                                <th class="py-2">Siswa</th>
+                                                <th class="py-2">Bulan/Tahun</th>
+                                                <th class="py-2">Nominal</th>
+                                                <th class="py-2 text-right">Aksi</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="dash-recent-payments-table">
+                                            <!-- Dynamic Injected Rows -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- Right: Quick Activity Log & Info -->
+                            <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 space-y-4">
+                                <h4 class="font-bold text-slate-800 text-sm">Informasi Sekolah</h4>
+                                <div class="border border-emerald-100 rounded-lg p-3 bg-emerald-50/50 space-y-2 text-xs">
+                                    <p class="font-bold text-emerald-800">SMP Muhammadiyah Terpadu Moga</p>
+                                    <p class="text-slate-600">Jl. Raya Moga-Pulosari KM 02, Moga, Pemalang, Jawa Tengah</p>
+                                    <p class="text-slate-600">Situs Resmi: <a href="http://smpmuhmoga.sch.id" target="_blank" class="text-emerald-600 underline">smpmuhmoga.sch.id</a></p>
+                                </div>
+
+                                <h4 class="font-bold text-slate-800 text-sm pt-2">Akses Cepat Admin</h4>
+                                <div class="grid grid-cols-2 gap-2 text-center text-xs">
+                                    <button onclick="switchTab('siswa')" class="p-3 bg-slate-50 border border-slate-200 hover:border-emerald-500 rounded-lg font-medium transition flex flex-col items-center gap-1.5">
+                                        <i class="fa-solid fa-user-graduate text-emerald-600 text-lg"></i> Data Siswa
+                                    </button>
+                                    <button onclick="switchTab('pembayaran')" class="p-3 bg-slate-50 border border-slate-200 hover:border-emerald-500 rounded-lg font-medium transition flex flex-col items-center gap-1.5">
+                                        <i class="fa-solid fa-cash-register text-blue-600 text-lg"></i> Bayar SPP
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ==================== TAB: DATA SISWA ==================== -->
+                    <section id="tab-siswa" class="space-y-4 hidden">
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+                            <!-- Filters & Actions -->
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button onclick="openModalSiswa('add')" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs shadow-md transition flex items-center gap-1">
+                                    <i class="fa-solid fa-user-plus"></i> Tambah Siswa
+                                </button>
+                                <button onclick="downloadSiswaTemplate()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl text-xs border border-slate-200 transition flex items-center gap-1">
+                                    <i class="fa-solid fa-file-arrow-down"></i> Unduh Template
+                                </button>
+                                <label class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl text-xs border border-slate-200 cursor-pointer transition flex items-center gap-1">
+                                    <i class="fa-solid fa-file-import"></i> Impor Excel (CSV)
+                                    <input type="file" id="import-siswa-file" accept=".csv" class="hidden" onchange="handleImportSiswa(event)">
+                                </label>
+                                <button onclick="exportSiswaToCSV()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl text-xs border border-slate-200 transition flex items-center gap-1">
+                                    <i class="fa-solid fa-file-export"></i> Ekspor Siswa
+                                </button>
+                            </div>
+
+                            <!-- Filter & Search Panel -->
+                            <div class="flex items-center gap-2">
+                                <select id="filter-siswa-kelas" onchange="renderSiswaTable()" class="px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs outline-none focus:border-emerald-500">
+                                    <option value="">Semua Kelas</option>
+                                    <option value="7A">Kelas 7A</option>
+                                    <option value="7B">Kelas 7B</option>
+                                    <option value="8A">Kelas 8A</option>
+                                    <option value="8B">Kelas 8B</option>
+                                    <option value="9A">Kelas 9A</option>
+                                    <option value="9B">Kelas 9B</option>
+                                </select>
+                                <input type="text" id="search-siswa-input" onkeyup="renderSiswaTable()" placeholder="Cari NIS / Nama..." class="px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs outline-none focus:border-emerald-500 w-full sm:w-48">
+                            </div>
+                        </div>
+
+                        <!-- Data Table Card -->
+                        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left text-xs">
+                                    <thead>
+                                        <tr class="bg-slate-50 text-slate-500 border-b border-slate-200">
+                                            <th class="p-3">NIS / NISN</th>
+                                            <th class="p-3">Nama Siswa</th>
+                                            <th class="p-3">L/P</th>
+                                            <th class="p-3">Kelas</th>
+                                            <th class="p-3">Tahun Masuk</th>
+                                            <th class="p-3">Orang Tua / Wali</th>
+                                            <th class="p-3">No HP</th>
+                                            <th class="p-3">Status</th>
+                                            <th class="p-3 text-right">Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="siswa-table-body">
+                                        <!-- Injected dynamically -->
+                                    </tbody>
+                                </table>
+                            </div>
+                            <!-- Pagination/Footer -->
+                            <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+                                <div class="text-slate-500" id="siswa-pagination-text">Menampilkan 1 - 10 dari 100 data</div>
+                                <div class="flex items-center gap-1" id="siswa-pagination-controls">
+                                    <!-- Dynamic pagination triggers -->
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ==================== TAB: MASTER BIAYA SPP ==================== -->
+                    <section id="tab-biayapp" class="space-y-4 hidden admin-only">
+                        <div class="flex items-center justify-between">
+                            <button onclick="openModalBiaya('add')" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs shadow-md transition flex items-center gap-1">
+                                <i class="fa-solid fa-plus"></i> Atur Biaya SPP Baru
+                            </button>
+                        </div>
+
+                        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                            <table class="w-full text-left text-xs">
+                                <thead>
+                                    <tr class="bg-slate-50 text-slate-500 border-b border-slate-200">
+                                        <th class="p-4">Tahun Pelajaran</th>
+                                        <th class="p-4">Nominal SPP Bulanan</th>
+                                        <th class="p-4">Status Pembuat</th>
+                                        <th class="p-4 text-right">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="biayapp-table-body">
+                                    <!-- Dynamic Rows -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- ==================== TAB: ENTRI PEMBAYARAN SPP ==================== -->
+                    <section id="tab-pembayaran" class="space-y-4 hidden">
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                            <!-- Left: Form Entri -->
+                            <div class="lg:col-span-1 bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                                <h3 class="font-bold text-slate-800 text-sm border-b border-slate-100 pb-3">Formulir Pembayaran SPP</h3>
+                                
+                                <form id="form-pembayaran" onsubmit="handleProcessPayment(event)" class="space-y-3">
+                                    <div>
+                                        <label class="block text-[10px] uppercase font-bold tracking-wider text-slate-500 mb-1">Tanggal Bayar</label>
+                                        <input type="date" id="pay-date" required class="w-full p-2.5 bg-slate-100 border border-transparent rounded-lg text-xs outline-none focus:bg-white focus:border-emerald-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[10px] uppercase font-bold tracking-wider text-slate-500 mb-1">Siswa</label>
+                                        <select id="pay-siswa-select" required onchange="onPaymentSiswaChanged()" class="w-full p-2.5 bg-slate-100 border border-transparent rounded-lg text-xs outline-none focus:bg-white focus:border-emerald-500">
+                                            <option value="">-- Pilih Siswa --</option>
+                                        </select>
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-2">
+                                        <div>
+                                            <label class="block text-[10px] uppercase font-bold tracking-wider text-slate-500 mb-1">Kelas</label>
+                                            <input type="text" id="pay-kelas" readonly class="w-full p-2.5 bg-slate-200 border border-transparent rounded-lg text-xs outline-none text-slate-600">
+                                        </div>
+                                        <div>
+                                            <label class="block text-[10px] uppercase font-bold tracking-wider text-slate-500 mb-1">Tahun Pelajaran</label>
+                                            <input type="text" id="pay-tahun" readonly class="w-full p-2.5 bg-slate-200 border border-transparent rounded-lg text-xs outline-none text-slate-600">
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label class="block text-[10px] uppercase font-bold tracking-wider text-slate-500 mb-1">Bulan yang Dibayar</label>
+                                        <select id="pay-bulan-select" required onchange="calculateTuitionAmount()" class="w-full p-2.5 bg-slate-100 border border-transparent rounded-lg text-xs outline-none focus:bg-white focus:border-emerald-500">
+                                            <!-- List 12 Bulan -->
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-[10px] uppercase font-bold tracking-wider text-slate-500 mb-1">Nominal Bayar (SPP)</label>
+                                        <div class="relative">
+                                            <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-500 text-xs">Rp</span>
+                                            <input type="number" id="pay-nominal" readonly class="w-full pl-9 pr-4 py-2.5 bg-slate-200 border border-transparent rounded-lg text-xs outline-none text-slate-600 font-bold">
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label class="block text-[10px] uppercase font-bold tracking-wider text-slate-500 mb-1">Metode Pembayaran</label>
+                                        <input type="text" id="pay-metode" value="Tunai" readonly class="w-full p-2.5 bg-slate-200 border border-transparent rounded-lg text-xs outline-none text-slate-600">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[10px] uppercase font-bold tracking-wider text-slate-500 mb-1">Nama Petugas</label>
+                                        <input type="text" id="pay-petugas" readonly class="w-full p-2.5 bg-slate-200 border border-transparent rounded-lg text-xs outline-none text-slate-600">
+                                    </div>
+                                    <button type="submit" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg shadow-md transition text-xs flex items-center justify-center gap-2">
+                                        <i class="fa-solid fa-receipt"></i> Proses Pembayaran
+                                    </button>
+                                </form>
+                            </div>
+
+                            <!-- Right: Riwayat Transaksi Global -->
+                            <div class="lg:col-span-2 bg-white rounded-xl border border-slate-200 shadow-sm p-6 flex flex-col space-y-4">
+                                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                                    <h3 class="font-bold text-slate-800 text-sm">Riwayat Pembayaran Terbaru</h3>
+                                    <div class="flex items-center gap-2">
+                                        <input type="text" id="search-payment-history" onkeyup="renderPaymentHistory()" placeholder="Cari transaksi..." class="px-3 py-1.5 border border-slate-200 rounded-lg text-xs outline-none focus:border-emerald-500">
+                                    </div>
+                                </div>
+
+                                <div class="overflow-x-auto flex-1">
+                                    <table class="w-full text-left text-xs">
+                                        <thead>
+                                            <tr class="bg-slate-50 text-slate-500 border-b border-slate-200">
+                                                <th class="p-3">ID Transaksi</th>
+                                                <th class="p-3">Tanggal</th>
+                                                <th class="p-3">Siswa</th>
+                                                <th class="p-3">Bulan</th>
+                                                <th class="p-3">Nominal</th>
+                                                <th class="p-3">Petugas</th>
+                                                <th class="p-3 text-right">Aksi</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="payment-history-table">
+                                            <!-- Dynamic Rows -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ==================== TAB: KARTU SPP SISWA ==================== -->
+                    <section id="tab-kartu" class="space-y-4 hidden">
+                        <!-- Student Selector Card -->
+                        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm max-w-lg mx-auto">
+                            <h3 class="font-bold text-slate-800 text-sm mb-3 text-center">Pilih Siswa untuk Melihat Kartu SPP</h3>
+                            <div class="space-y-3">
+                                <select id="kartu-siswa-select" class="w-full p-2.5 bg-slate-100 border border-slate-200 rounded-lg text-xs outline-none focus:border-emerald-500">
+                                    <!-- Dynamic Student List -->
+                                </select>
+                                <button onclick="renderStudentCard()" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg text-xs transition">
+                                    Tampilkan Kartu SPP
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Card Presentation Area -->
+                        <div id="kartu-view-area" class="hidden max-w-4xl mx-auto bg-white p-6 rounded-xl border border-slate-200 shadow-lg space-y-6">
+                            <!-- Printable Document -->
+                            <div id="printArea" class="space-y-6">
+                                <!-- Kartu Header -->
+                                <div class="flex items-center justify-between border-b-2 border-slate-800 pb-4">
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-16 h-16 bg-emerald-600 rounded-full flex items-center justify-center text-white font-bold text-2xl">
+                                            M
+                                        </div>
+                                        <div>
+                                            <h1 class="text-lg font-black text-slate-900 leading-tight">SMP MUHAMMADIYAH TERPADU MOGA</h1>
+                                            <p class="text-xs text-slate-500">Jl. Raya Moga-Pulosari KM 02, Moga, Pemalang, Jawa Tengah</p>
+                                            <p class="text-[10px] text-slate-400">smpmuhmoga.sch.id | Terakreditasi Baik</p>
+                                        </div>
+                                    </div>
+                                    <div class="text-right">
+                                        <div class="inline-block px-3 py-1 border border-emerald-600 text-emerald-600 font-extrabold text-[10px] rounded-full uppercase">KARTU SPP SISWA</div>
+                                    </div>
+                                </div>
+
+                                <!-- Student Details Grid -->
+                                <div class="grid grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs">
+                                    <div class="space-y-2">
+                                        <div class="flex"><span class="w-24 font-bold text-slate-500">NAMA SISWA</span><span class="flex-1 text-slate-800" id="card-detail-nama">: Ahmad Zaki</span></div>
+                                        <div class="flex"><span class="w-24 font-bold text-slate-500">NIS / NISN</span><span class="flex-1 text-slate-800" id="card-detail-nis">: 12345 / 0098765432</span></div>
+                                    </div>
+                                    <div class="space-y-2">
+                                        <div class="flex"><span class="w-24 font-bold text-slate-500">KELAS</span><span class="flex-1 text-slate-800" id="card-detail-kelas">: 7A</span></div>
+                                        <div class="flex"><span class="w-24 font-bold text-slate-500">TAHUN AJARAN</span><span class="flex-1 text-slate-800" id="card-detail-tahun">: 2026/2027</span></div>
+                                    </div>
+                                </div>
+
+                                <!-- Payment Grid (12 Months) -->
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-xs mb-3 uppercase tracking-wider">Status Pembayaran Bulanan (Juli - Juni)</h4>
+                                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="card-months-grid">
+                                        <!-- Will render status cards for 12 months -->
+                                    </div>
+                                </div>
+
+                                <!-- QR & Disclaimer -->
+                                <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-slate-100">
+                                    <div class="flex items-center gap-3">
+                                        <div id="card-qrcode" class="border p-1 rounded bg-white">
+                                            <!-- SVG/Canvas Mock QR -->
+                                        </div>
+                                        <div class="text-left">
+                                            <p class="text-[10px] font-bold text-slate-700">QR Kode Verifikasi</p>
+                                            <p class="text-[8px] text-slate-400">Scan QR untuk verifikasi validitas pembayaran secara real-time oleh petugas TU.</p>
+                                        </div>
+                                    </div>
+                                    <div class="text-right text-xs">
+                                        <p class="text-[10px] text-slate-400 mb-10">Moga, <span id="card-today-date">24 Juni 2026</span></p>
+                                        <p class="font-bold text-slate-800 underline">Kepala Tata Usaha</p>
+                                        <p class="text-[10px] text-slate-500">SMP Muhammadiyah Terpadu Moga</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Controls -->
+                            <div class="flex items-center justify-end gap-2 no-print border-t border-slate-100 pt-4">
+                                <button onclick="printCard()" class="px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white font-bold rounded-lg text-xs shadow-md flex items-center gap-2 transition">
+                                    <i class="fa-solid fa-print"></i> Cetak / Print A4
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ==================== TAB: LAPORAN KEUANGAN ==================== -->
+                    <section id="tab-laporan" class="space-y-6 hidden">
+                        <!-- Sub Tabs Selection -->
+                        <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
+                            <button onclick="switchLaporanSubTab('harian')" id="btn-lap-harian" class="px-4 py-2 text-xs font-bold border-b-2 border-emerald-600 text-emerald-600">Harian</button>
+                            <button onclick="switchLaporanSubTab('bulanan')" id="btn-lap-bulanan" class="px-4 py-2 text-xs font-medium text-slate-500 hover:text-slate-800">Bulanan</button>
+                            <button onclick="switchLaporanSubTab('tahunan')" id="btn-lap-tahunan" class="px-4 py-2 text-xs font-medium text-slate-500 hover:text-slate-800">Tahunan</button>
+                            <button onclick="switchLaporanSubTab('rekapkelas')" id="btn-lap-rekapkelas" class="px-4 py-2 text-xs font-medium text-slate-500 hover:text-slate-800">Rekap Kelas</button>
+                            <button onclick="switchLaporanSubTab('tunggakan')" id="btn-lap-tunggakan" class="px-4 py-2 text-xs font-medium text-slate-500 hover:text-slate-800">Daftar Tunggakan</button>
+                        </div>
+
+                        <!-- Report Workspace -->
+                        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                            <!-- Report Headers / Filters -->
+                            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 no-print pb-4 border-b border-slate-100">
+                                <div id="laporan-filter-container">
+                                    <!-- Dynamic Filters Inject -->
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <button onclick="exportLaporanCSV()" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-semibold flex items-center gap-1">
+                                        <i class="fa-solid fa-file-excel"></i> Ekspor CSV
+                                    </button>
+                                    <button onclick="window.print()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-900 text-white rounded-lg text-xs font-semibold flex items-center gap-1">
+                                        <i class="fa-solid fa-print"></i> Print PDF
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Printable Report Template -->
+                            <div id="printArea" class="space-y-6">
+                                <div class="text-center border-b-2 border-slate-800 pb-4">
+                                    <h1 class="text-lg font-black text-slate-900 uppercase">SMP MUHAMMADIYAH TERPADU MOGA</h1>
+                                    <p class="text-xs text-slate-500">LAPORAN PEMBAYARAN & REKAPITULASI KEUANGAN SPP</p>
+                                    <p class="text-[10px] text-emerald-600 font-bold" id="laporan-subtitle-period">Periode: Semua Data</p>
+                                </div>
+
+                                <div class="overflow-x-auto">
+                                    <table class="w-full text-left text-xs border-collapse">
+                                        <thead id="laporan-table-header">
+                                            <!-- Dynamic Header -->
+                                        </thead>
+                                        <tbody id="laporan-table-body" class="divide-y divide-slate-100">
+                                            <!-- Dynamic Rows -->
+                                        </tbody>
+                                        <tfoot id="laporan-table-footer" class="bg-slate-50 font-bold text-slate-800 border-t border-slate-200">
+                                            <!-- Dynamic Totals -->
+                                        </tfoot>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ==================== TAB: TAHUN PELAJARAN ==================== -->
+                    <section id="tab-tahunpelajaran" class="space-y-4 hidden admin-only">
+                        <div class="flex items-center justify-between">
+                            <button onclick="openModalTahun('add')" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs shadow-md transition flex items-center gap-1">
+                                <i class="fa-solid fa-plus"></i> Tambah Tahun Pelajaran
+                            </button>
+                        </div>
+
+                        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                            <table class="w-full text-left text-xs">
+                                <thead>
+                                    <tr class="bg-slate-50 text-slate-500 border-b border-slate-200">
+                                        <th class="p-4">Tahun Pelajaran</th>
+                                        <th class="p-4">Status Aktif</th>
+                                        <th class="p-4 text-right">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tahunpelajaran-table-body">
+                                    <!-- Dynamic rows -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- ==================== TAB: MANAJEMEN USER ==================== -->
+                    <section id="tab-users" class="space-y-4 hidden admin-only">
+                        <div class="flex items-center justify-between">
+                            <button onclick="openModalUser('add')" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs shadow-md transition flex items-center gap-1">
+                                <i class="fa-solid fa-plus"></i> Tambah Akun Petugas
+                            </button>
+                        </div>
+
+                        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                            <table class="w-full text-left text-xs">
+                                <thead>
+                                    <tr class="bg-slate-50 text-slate-500 border-b border-slate-200">
+                                        <th class="p-4">Username</th>
+                                        <th class="p-4">Nama Lengkap</th>
+                                        <th class="p-4">Role</th>
+                                        <th class="p-4 text-right">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="users-table-body">
+                                    <!-- Dynamic rows -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- ==================== TAB: BACKUP & RESTORE ==================== -->
+                    <section id="tab-backup" class="space-y-6 hidden admin-only">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Backup Card -->
+                            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                                <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-xl">
+                                    <i class="fa-solid fa-cloud-arrow-down"></i>
+                                </div>
+                                <h3 class="font-bold text-slate-800 text-sm">Backup Database Aplikasi</h3>
+                                <p class="text-xs text-slate-500 leading-relaxed">Ekspor seluruh database (Siswa, Transaksi, Pengaturan Biaya, Riwayat Log, dll.) menjadi satu file cadangan terenkripsi. Anda direkomendasikan mengunduh database ini secara berkala setiap akhir bulan.</p>
+                                <button onclick="triggerBackupDownload()" class="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg text-xs transition flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-download"></i> Unduh Cadangan Database (.json)
+                                </button>
+                            </div>
+
+                            <!-- Restore Card -->
+                            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                                <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-xl">
+                                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                                </div>
+                                <h3 class="font-bold text-slate-800 text-sm">Restore / Pulihkan Database</h3>
+                                <p class="text-xs text-slate-500 leading-relaxed">Pulihkan kembali data sekolah Anda dari file cadangan `.json` yang telah disimpan sebelumnya. Fitur ini akan menimpa data yang sedang berjalan sekarang secara massal.</p>
+                                <label class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg text-xs transition flex items-center justify-center gap-2 cursor-pointer text-center">
+                                    <i class="fa-solid fa-upload"></i> Unggah File Cadangan (.json)
+                                    <input type="file" id="restore-database-input" accept=".json" class="hidden" onchange="triggerRestoreUpload(event)">
+                                </label>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ==================== TAB: LOG AKTIVITAS ==================== -->
+                    <section id="tab-logs" class="space-y-4 hidden">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-bold text-slate-800 text-sm">Log Aktivitas Keamanan & Transaksi</h3>
+                            <button onclick="clearActivityLogs()" class="px-3 py-1.5 bg-red-600/10 hover:bg-red-600 hover:text-white text-red-500 rounded-lg text-xs font-semibold admin-only transition">Bersihkan Log</button>
+                        </div>
+
+                        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                            <table class="w-full text-left text-xs">
+                                <thead>
+                                    <tr class="bg-slate-50 text-slate-500 border-b border-slate-200">
+                                        <th class="p-4">Tanggal & Waktu</th>
+                                        <th class="p-4">User</th>
+                                        <th class="p-4">Tindakan/Aktivitas</th>
+                                        <th class="p-4">IP/Sesi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="logs-table-body" class="divide-y divide-slate-100">
+                                    <!-- Dynamic rows -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                </div>
+            </main>
+        </div>
+
+    </div>
+
+    <!-- ==================== DIALOGS & MODALS (POPUP) ==================== -->
+    
+    <!-- Modal: Siswa Form (Add / Edit) -->
+    <div id="modal-siswa" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-2xl w-full max-w-xl p-6 shadow-xl space-y-4 transform scale-95 transition-all">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 class="font-bold text-slate-800 text-sm" id="modal-siswa-title">Form Tambah Siswa</h3>
+                <button onclick="closeModalSiswa()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form id="form-siswa-editor" onsubmit="handleSaveSiswa(event)" class="space-y-3">
+                <input type="hidden" id="siswa-edit-index">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[10px] uppercase font-bold tracking-wider text-slate-500 mb-1">NIS (Nomor Induk Siswa) *</label>
+                        <input type="text" id="siswa-nis" required class="w-full p-2.5 bg-slate-100 border border-slate-200 rounded-lg text-xs outline-none focus:bg-white focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] uppercase font-bold tracking-wider text-slate-500 mb-1">NISN *</label>
+                        <input type="text" id="siswa-nisn" required class="w-full p-2.5 bg-slate-100 border border-slate-200 rounded-lg text-xs outline-none focus:bg-white focus:border-emerald-500">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[10px] uppercase font-bold tracking-wider text-slate-500 mb-1">Nama Lengkap Siswa *</label>
+                    <input type="text" id="siswa-nama" required class="w-full p-2.5 bg-slate-100 border border-slate-200 rounded-lg text-xs outline-none focus:bg-white focus:border-emerald-500">
+                </div>
+                <div class="grid grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-[10px] uppercase font-bold tracking-wider text-slate-500 mb-1">Jenis Kelamin *</label>
+                        <select id="siswa-jk" required class="w-full p-2.5 bg-slate-100 border border-slate-200 rounded-lg text-xs outline-none focus:bg-white focus:border-emerald-500">
+                            <option value="L">Laki-laki</option>
+                            <option value="P">Perempuan</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] uppercase font-bold tracking-wider text-slate-500 mb-1">Kelas *</label>
+                        <select id="siswa-kelas" required class="w-full p-2.5 bg-slate-100 border border-slate-200 rounded-lg text-xs outline-none focus:bg-white focus:border-emerald-500">
+                            <option value="7A">7A</option>
+                            <option value="7B">7B</option>
+                            <option value="8A">8A</option>
+                            <option value="8B">8B</option>
+                            <option value="9A">9A</option>
+                            <option value="9B">9B</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] uppercase font-bold tracking-wider text-slate-500 mb-1">Tahun Masuk *</label>
+                        <input type="text" id="siswa-tahun-masuk" required class="w-full p-2.5 bg-slate-100 border border-slate-200 rounded-lg text-xs outline-none focus:bg-white focus:border-emerald-500" placeholder="Contoh: 2026">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[10px] uppercase font-bold tracking-wider text-slate-500 mb-1">Nama Orang Tua/Wali *</label>
+                        <input type="text" id="siswa-ortu" required class="w-full p-2.5 bg-slate-100 border border-slate-200 rounded-lg text-xs outline-none focus:bg-white focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] uppercase font-bold tracking-wider text-slate-500 mb-1">Nomor HP Orang Tua *</label>
+                        <input type="text" id="siswa-hp" required class="w-full p-2.5 bg-slate-100 border border-slate-200 rounded-lg text-xs outline-none focus:bg-white focus:border-emerald-500">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[10px] uppercase font-bold tracking-wider text-slate-500 mb-1">Alamat Rumah Lengkap</label>
+                    <textarea id="siswa-alamat" rows="2" class="w-full p-2.5 bg-slate-100 border border-slate-200 rounded-lg text-xs outline-none focus:bg-white focus:border-emerald-500"></textarea>
+                </div>
+                <div>
+                    <label class="block text-[10px] uppercase font-bold tracking-wider text-slate-500 mb-1">Status Aktif Siswa</label>
+                    <select id="siswa-status" class="w-full p-2.5 bg-slate-100 border border-slate-200 rounded-lg text-xs outline-none focus:bg-white focus:border-emerald-500">
+                        <option value="Aktif">Aktif</option>
+                        <option value="Lulus">Lulus</option>
+                        <option value="Pindah/Keluar">Pindah/Keluar</option>
+                    </select>
+                </div>
+                <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+                    <button type="button" onclick="closeModalSiswa()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-semibold">Batal</button>
+                    <button type="submit" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold">Simpan Siswa</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Kwitansi Pembayaran (Printable Invoice) -->
+    <div id="modal-invoice" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-2xl w-full max-w-lg p-6 shadow-xl space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2 no-print">
+                <h3 class="font-bold text-slate-800 text-sm">Kwitansi Pembayaran Resmi</h3>
+                <button onclick="closeModalInvoice()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            
+            <!-- Printable Invoice Content -->
+            <div id="invoice-print-area" class="p-4 border border-dashed border-slate-300 rounded-xl space-y-4">
+                <div class="text-center pb-2 border-b border-slate-300">
+                    <h2 class="text-sm font-extrabold text-slate-800">SMP MUHAMMADIYAH TERPADU MOGA</h2>
+                    <p class="text-[9px] text-slate-500">Jl. Raya Moga-Pulosari KM 02, Moga, Pemalang</p>
+                    <p class="text-[9px] text-emerald-600">Telp: - | Situs: smpmuhmoga.sch.id</p>
+                </div>
+
+                <div class="text-center py-2 bg-slate-100 rounded-lg">
+                    <span class="text-xs font-bold uppercase text-slate-800 tracking-wider">BUKTI PEMBAYARAN SPP RESMI</span>
+                </div>
+
+                <div class="text-[10px] space-y-1.5">
+                    <div class="flex justify-between"><span class="text-slate-500">ID Transaksi</span><span class="font-bold text-slate-800" id="inv-id">SPP-20260624-0001</span></div>
+                    <div class="flex justify-between"><span class="text-slate-500">Tanggal Bayar</span><span class="text-slate-800 font-semibold" id="inv-tgl">24 Juni 2026</span></div>
+                    <div class="flex justify-between"><span class="text-slate-500">Nama Siswa</span><span class="text-slate-800 font-bold" id="inv-nama">Ahmad Zaki</span></div>
+                    <div class="flex justify-between"><span class="text-slate-500">NIS</span><span class="text-slate-800" id="inv-nis">12345</span></div>
+                    <div class="flex justify-between"><span class="text-slate-500">Kelas / TA</span><span class="text-slate-800" id="inv-kelas-ta">7A / 2026/2027</span></div>
+                    <div class="flex justify-between"><span class="text-slate-500">Bulan Dibayar</span><span class="text-emerald-700 font-bold" id="inv-bulan">Agustus</span></div>
+                    <div class="flex justify-between"><span class="text-slate-500">Metode Bayar</span><span class="text-slate-800" id="inv-metode">Tunai</span></div>
+                    <div class="flex justify-between border-t border-slate-200 pt-1.5"><span class="font-bold text-slate-800">TOTAL BAYAR</span><span class="font-extrabold text-emerald-600 text-sm" id="inv-total">Rp 150.000</span></div>
+                </div>
+
+                <div class="pt-4 flex justify-between items-end text-[10px]">
+                    <div class="text-center">
+                        <p class="text-slate-500 mb-8">Penerima Siswa / Wali</p>
+                        <p class="font-bold text-slate-800 border-t border-slate-300 pt-1">.........................</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-slate-500 mb-8">Petugas Tata Usaha</p>
+                        <p class="font-bold text-slate-800 border-t border-slate-300 pt-1" id="inv-petugas">Hayati Nur</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Action Buttons -->
+            <div class="flex items-center justify-end gap-2 no-print border-t border-slate-100 pt-3">
+                <button onclick="closeModalInvoice()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-semibold">Tutup</button>
+                <button onclick="printInvoice()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold flex items-center gap-1">
+                    <i class="fa-solid fa-print"></i> Cetak Kwitansi
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Master Biaya SPP Form -->
+    <div id="modal-biayapp" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-2xl w-full max-w-sm p-6 shadow-xl space-y-4">
+            <h3 class="font-bold text-slate-800 text-sm border-b border-slate-100 pb-2">Atur Biaya SPP Baru</h3>
+            <form onsubmit="handleSaveBiaya(event)" class="space-y-3">
+                <div>
+                    <label class="block text-[10px] uppercase font-bold tracking-wider text-slate-500 mb-1">Tahun Pelajaran</label>
+                    <select id="biaya-tahun" required class="w-full p-2.5 bg-slate-100 border border-slate-200 rounded-lg text-xs outline-none focus:bg-white focus:border-emerald-500">
+                        <!-- Filled from list TP -->
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-[10px] uppercase font-bold tracking-wider text-slate-500 mb-1">Nominal Bulanan (Rp)</label>
+                    <input type="number" id="biaya-nominal" required placeholder="Contoh: 150000" class="w-full p-2.5 bg-slate-100 border border-slate-200 rounded-lg text-xs outline-none focus:bg-white focus:border-emerald-500">
+                </div>
+                <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+                    <button type="button" onclick="closeModalBiaya()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-semibold">Batal</button>
+                    <button type="submit" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Tahun Pelajaran Form -->
+    <div id="modal-tahunpelajaran" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-2xl w-full max-w-sm p-6 shadow-xl space-y-4">
+            <h3 class="font-bold text-slate-800 text-sm border-b border-slate-100 pb-2">Tambah Tahun Pelajaran</h3>
+            <form onsubmit="handleSaveTahun(event)" class="space-y-3">
+                <div>
+                    <label class="block text-[10px] uppercase font-bold tracking-wider text-slate-500 mb-1">Format Tahun Pelajaran *</label>
+                    <input type="text" id="tp-nama" required placeholder="Contoh: 2026/2027" class="w-full p-2.5 bg-slate-100 border border-slate-200 rounded-lg text-xs outline-none focus:bg-white focus:border-emerald-500">
+                </div>
+                <div>
+                    <label class="block text-[10px] uppercase font-bold tracking-wider text-slate-500 mb-1">Status Keaktifan</label>
+                    <select id="tp-aktif" class="w-full p-2.5 bg-slate-100 border border-slate-200 rounded-lg text-xs outline-none focus:bg-white focus:border-emerald-500">
+                        <option value="false">Tidak Aktif</option>
+                        <option value="true">Aktif</option>
+                    </select>
+                </div>
+                <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+                    <button type="button" onclick="closeModalTahun()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-semibold">Batal</button>
+                    <button type="submit" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: User Form -->
+    <div id="modal-user" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-2xl w-full max-w-sm p-6 shadow-xl space-y-4">
+            <h3 class="font-bold text-slate-800 text-sm border-b border-slate-100 pb-2" id="modal-user-title">Tambah Akun Petugas</h3>
+            <form onsubmit="handleSaveUser(event)" class="space-y-3">
+                <input type="hidden" id="user-edit-index">
+                <div>
+                    <label class="block text-[10px] uppercase font-bold tracking-wider text-slate-500 mb-1">Username *</label>
+                    <input type="text" id="usr-username" required class="w-full p-2.5 bg-slate-100 border border-slate-200 rounded-lg text-xs outline-none focus:bg-white focus:border-emerald-500">
+                </div>
+                <div>
+                    <label class="block text-[10px] uppercase font-bold tracking-wider text-slate-500 mb-1">Nama Lengkap Petugas *</label>
+                    <input type="text" id="usr-nama" required class="w-full p-2.5 bg-slate-100 border border-slate-200 rounded-lg text-xs outline-none focus:bg-white focus:border-emerald-500">
+                </div>
+                <div>
+                    <label class="block text-[10px] uppercase font-bold tracking-wider text-slate-500 mb-1">Role Akses</label>
+                    <select id="usr-role" class="w-full p-2.5 bg-slate-100 border border-slate-200 rounded-lg text-xs outline-none focus:bg-white focus:border-emerald-500">
+                        <option value="operator">Operator TU</option>
+                        <option value="admin">Administrator</option>
+                    </select>
+                </div>
+                <div id="usr-pass-container">
+                    <label class="block text-[10px] uppercase font-bold tracking-wider text-slate-500 mb-1">Password</label>
+                    <input type="password" id="usr-pass" class="w-full p-2.5 bg-slate-100 border border-slate-200 rounded-lg text-xs outline-none focus:bg-white focus:border-emerald-500">
+                </div>
+                <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+                    <button type="button" onclick="closeModalUser()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-semibold">Batal</button>
+                    <button type="submit" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- ==================== WEB CORE LOGIC (JAVASCRIPT) ==================== -->
+    <script>
+        // --- 1. LOCAL STORAGE & STATE SYSTEM ---
+        let state = {
+            currentUser: null,
+            jwtToken: null,
+            lastActivity: null,
+            activeTab: 'dashboard',
+            activeLaporanSubTab: 'harian',
+            siswaList: [],
+            biayaSppList: [],
+            tahunPelajaranList: [],
+            paymentHistory: [],
+            logs: [],
+            settings: {
+                schoolName: "SMP Muhammadiyah Terpadu Moga",
+                schoolAddress: "Jl. Raya Moga-Pulosari KM 02, Moga, Pemalang",
+                schoolWebsite: "smpmuhmoga.sch.id",
+                logoUrl: ""
+            },
+            users: []
+        };
+
+        const BLN_LIST = ["Juli", "Agustus", "September", "Oktober", "November", "Desember", "Januari", "Februari", "Maret", "April", "Mei", "Juni"];
+
+        // --- 2. INITIALIZE MOCK DATA (IF LOCAL STORAGE IS EMPTY) ---
+        function initDatabase() {
+            const localData = localStorage.getItem('spp_muh_moga_db');
+            if (localData) {
+                try {
+                    state = JSON.parse(localData);
+                } catch(e) {
+                    console.error("Error reading db, resetting...", e);
+                }
+            } else {
+                // Prepopulate with default accounts and mock data
+                state.users = [
+                    { username: 'admin', nama: 'Administrator Utama', role: 'admin', pass: 'admin123' },
+                    { username: 'tu', nama: 'Ibu Hayati Nur', role: 'operator', pass: 'tu123' }
+                ];
+                
+                state.tahunPelajaranList = [
+                    { nama: '2025/2026', aktif: false },
+                    { nama: '2026/2027', aktif: true }
+                ];
+
+                state.biayaSppList = [
+                    { tahun: '2025/2026', nominal: 140000 },
+                    { tahun: '2026/2027', nominal: 150000 }
+                ];
+
+                state.siswaList = [
+                    { nis: '1001', nisn: '0098765401', nama: 'Ahmad Zaki Al-Fatih', jk: 'L', kelas: '7A', tahunMasuk: '2026', ortu: 'H. Syarifuddin', hp: '08123456789', alamat: 'Moga RT 02/RW 01, Pemalang', status: 'Aktif' },
+                    { nis: '1002', nisn: '0098765402', nama: 'Siti Aminah', jk: 'P', kelas: '7A', tahunMasuk: '2026', ortu: 'Arif Rahman', hp: '08571234567', alamat: 'Pulosari, Pemalang', status: 'Aktif' },
+                    { nis: '1003', nisn: '0098765403', nama: 'Muhammad Rizqi', jk: 'L', kelas: '8B', tahunMasuk: '2025', ortu: 'Sugeng Wijaya', hp: '08998765432', alamat: 'Banyumudal, Moga', status: 'Aktif' },
+                    { nis: '1004', nisn: '0098765404', nama: 'Fathima Zahra', jk: 'P', kelas: '9A', tahunMasuk: '2024', ortu: 'Imran Rosyadi', hp: '08139988221', alamat: 'Gendoang, Moga', status: 'Aktif' }
+                ];
+
+                state.paymentHistory = [
+                    { id: 'SPP-20260601-0001', tanggal: '2026-06-01', nis: '1001', nama: 'Ahmad Zaki Al-Fatih', kelas: '7A', tahunPelajaran: '2026/2027', bulan: 'Juli', nominal: 150000, metode: 'Tunai', petugas: 'Ibu Hayati Nur' },
+                    { id: 'SPP-20260602-0002', tanggal: '2026-06-02', nis: '1002', nama: 'Siti Aminah', kelas: '7A', tahunPelajaran: '2026/2027', bulan: 'Juli', nominal: 150000, metode: 'Tunai', petugas: 'Ibu Hayati Nur' },
+                    { id: 'SPP-20260605-0003', tanggal: '2026-06-05', nis: '1003', nama: 'Muhammad Rizqi', kelas: '8B', tahunPelajaran: '2025/2026', bulan: 'Juli', nominal: 140000, metode: 'Tunai', petugas: 'Administrator Utama' }
+                ];
+
+                state.logs = [
+                    { timestamp: new Date().toLocaleString(), user: 'System', action: 'Inisialisasi Database Bawaan Sukses', ip: 'Localhost' }
+                ];
+
+                saveDatabase();
+            }
+            checkSession();
+        }
+
+        function saveDatabase() {
+            localStorage.setItem('spp_muh_moga_db', JSON.stringify(state));
+        }
+
+        // --- 3. TOAST NOTIFICATION SYSTEM ---
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            let bgClass = "bg-emerald-600";
+            let iconClass = "fa-circle-check";
+            if (type === 'danger') {
+                bgClass = "bg-red-600";
+                iconClass = "fa-triangle-exclamation";
+            } else if (type === 'info') {
+                bgClass = "bg-blue-600";
+                iconClass = "fa-circle-info";
+            }
+
+            toast.className = `${bgClass} text-white px-5 py-3 rounded-xl shadow-xl flex items-center gap-3 text-xs font-semibold animate-bounce duration-300 pointer-events-auto`;
+            toast.innerHTML = `
+                <i class="fa-solid ${iconClass}"></i>
+                <span>${message}</span>
+            `;
+
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'transition-all', 'duration-500');
+                setTimeout(() => toast.remove(), 500);
+            }, 3000);
+        }
+
+        // --- 4. SECURE USER LOGGER ---
+        function writeLog(action) {
+            const activeUser = state.currentUser ? state.currentUser.nama : 'Unknown';
+            state.logs.unshift({
+                timestamp: new Date().toLocaleString(),
+                user: activeUser,
+                action: action,
+                ip: 'Sesi Aktif'
+            });
+            // Keep logs to latest 200 items max
+            if (state.logs.length > 200) state.logs.pop();
+            saveDatabase();
+        }
+
+        // --- 5. SESSION TIMEOUT & SECURE SIMULATION (JWT MOCK) ---
+        let sessionTimerInterval;
+        function startSessionTimer() {
+            clearInterval(sessionTimerInterval);
+            let duration = 30 * 60; // 30 minutes
+            const display = document.getElementById('session-timer');
+            
+            sessionTimerInterval = setInterval(() => {
+                let minutes = parseInt(duration / 60, 10);
+                let seconds = parseInt(duration % 60, 10);
+
+                minutes = minutes < 10 ? "0" + minutes : minutes;
+                seconds = seconds < 10 ? "0" + seconds : seconds;
+
+                if(display) display.textContent = minutes + ":" + seconds;
+
+                if (--duration < 0) {
+                    clearInterval(sessionTimerInterval);
+                    handleLogout(true);
+                }
+            }, 1000);
+        }
+
+        function checkSession() {
+            if (state.currentUser && state.jwtToken) {
+                // Active session
+                document.getElementById('page-login').classList.add('hidden');
+                document.getElementById('workspace').classList.remove('hidden');
+                
+                // Show role-based sidebar menus
+                const isOp = state.currentUser.role === 'operator';
+                document.querySelectorAll('.admin-only').forEach(el => {
+                    if (isOp) el.classList.add('hidden');
+                    else el.classList.remove('hidden');
+                });
+
+                // Set headers & user details
+                document.getElementById('user-display-name').textContent = state.currentUser.nama;
+                document.getElementById('user-display-role').textContent = state.currentUser.role === 'admin' ? 'Administrator' : 'Operator TU';
+                document.getElementById('dash-user-name').textContent = state.currentUser.nama;
+                document.getElementById('user-avatar').textContent = state.currentUser.nama.charAt(0);
+
+                const activeYear = getActiveSchoolYear();
+                document.getElementById('dash-current-year').textContent = activeYear;
+
+                startSessionTimer();
+                switchTab(state.activeTab || 'dashboard');
+            } else {
+                // Out of session
+                document.getElementById('page-login').classList.remove('hidden');
+                document.getElementById('workspace').classList.add('hidden');
+                clearInterval(sessionTimerInterval);
+            }
+        }
+
+        // --- 6. AUTHENTICATION HANDLERS ---
+        function handleLogin(e) {
+            e.preventDefault();
+            const usr = document.getElementById('login-username').value.trim();
+            const pass = document.getElementById('login-password').value;
+
+            const userFound = state.users.find(u => u.username.toLowerCase() === usr.toLowerCase() && u.pass === pass);
+
+            if (userFound) {
+                // Generate secure simulated JWT Token
+                const mockToken = btoa(JSON.stringify({ user: userFound.username, expires: Date.now() + 1800000 }));
+                state.currentUser = userFound;
+                state.jwtToken = mockToken;
+                state.lastActivity = Date.now();
+                saveDatabase();
+                
+                writeLog(`Login berhasil dengan role: ${userFound.role.toUpperCase()}`);
+                showToast("Selamat Datang! Login Berhasil.", "success");
+                
+                document.getElementById('login-username').value = "";
+                document.getElementById('login-password').value = "";
+                
+                checkSession();
+            } else {
+                showToast("Username atau Password salah!", "danger");
+            }
+        }
+
+        function handleLogout(isAuto = false) {
+            writeLog(isAuto ? "Sesi terputus otomatis (Timeout 30 menit)" : "Melakukan Log-out Mandiri");
+            state.currentUser = null;
+            state.jwtToken = null;
+            saveDatabase();
+            checkSession();
+            if(isAuto) {
+                showToast("Sesi Anda telah berakhir demi keamanan. Silakan login kembali.", "info");
+            } else {
+                showToast("Berhasil keluar dari sistem.", "success");
+            }
+        }
+
+        function togglePasswordVisibility(id) {
+            const el = document.getElementById(id);
+            const eye = document.getElementById('eye-' + id);
+            if (el.type === "password") {
+                el.type = "text";
+                eye.classList.remove('fa-eye');
+                eye.classList.add('fa-eye-slash');
+            } else {
+                el.type = "password";
+                eye.classList.remove('fa-eye-slash');
+                eye.classList.add('fa-eye');
+            }
+        }
+
+        // --- 7. WORKSPACE ROUTING (TABS SWITCHER) ---
+        function switchTab(tabId) {
+            state.activeTab = tabId;
+            saveDatabase();
+
+            // Hide all sections
+            document.querySelectorAll('main section').forEach(sec => sec.classList.add('hidden'));
+            
+            // Remove navigation highlights
+            document.querySelectorAll('#sidebar-menu button').forEach(btn => {
+                btn.classList.remove('bg-slate-800', 'text-white', 'border-l-4', 'border-emerald-500');
+                btn.classList.add('text-slate-400');
+            });
+
+            // Show current section
+            const section = document.getElementById('tab-' + tabId);
+            if(section) section.classList.remove('hidden');
+
+            // Highlight nav button
+            const navBtn = document.getElementById('nav-' + tabId);
+            if(navBtn) {
+                navBtn.classList.remove('text-slate-400');
+                navBtn.classList.add('bg-slate-800', 'text-white', 'border-l-4', 'border-emerald-500');
+            }
+
+            // Capitalize title
+            const tabTitleMap = {
+                dashboard: 'Dashboard Utama',
+                siswa: 'Manajemen Data Siswa',
+                biayapp: 'Master Pengaturan Biaya SPP',
+                pembayaran: 'Entri Pembayaran SPP Baru',
+                kartu: 'Kartu SPP Siswa Terpadu',
+                laporan: 'Laporan Keuangan',
+                tahunpelajaran: 'Tahun Pelajaran Berjalan',
+                users: 'Manajemen Akses Petugas',
+                backup: 'Pencadangan & Pemulihan Sistem',
+                logs: 'Log Jejak Keamanan'
+            };
+            document.getElementById('current-tab-title').textContent = tabTitleMap[tabId] || 'Sistem SPP';
+
+            // Special Tab Render Callbacks
+            if (tabId === 'dashboard') renderDashboard();
+            else if (tabId === 'siswa') renderSiswaTable();
+            else if (tabId === 'biayapp') renderBiayaSppTable();
+            else if (tabId === 'pembayaran') initPembayaranForm();
+            else if (tabId === 'kartu') initKartuTab();
+            else if (tabId === 'laporan') switchLaporanSubTab(state.activeLaporanSubTab || 'harian');
+            else if (tabId === 'tahunpelajaran') renderTahunPelajaranTable();
+            else if (tabId === 'users') renderUsersTable();
+            else if (tabId === 'logs') renderLogsTable();
+        }
+
+        function toggleMobileSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('hidden');
+        }
+
+        // Helper: Get active TP
+        function getActiveSchoolYear() {
+            const tp = state.tahunPelajaranList.find(t => t.aktif);
+            return tp ? tp.nama : "2026/2027";
+        }
+
+        // Helper: Get Tuition nominal for a TP
+        function getTuitionNominal(tahunPelajaran) {
+            const match = state.biayaSppList.find(b => b.tahun === tahunPelajaran);
+            return match ? match.nominal : 150000; // default fallback
+        }
+
+        // Format money safely
+        function formatRupiah(value) {
+            return "Rp " + new Intl.NumberFormat('id-ID').format(value);
+        }
+
+        // --- 8. DASHBOARD LOGIC ---
+        function renderDashboard() {
+            // Count metrics
+            const activeSiswaCount = state.siswaList.filter(s => s.status === 'Aktif').length;
+            document.getElementById('stat-siswa-aktif').textContent = activeSiswaCount;
+
+            const now = new Date();
+            const currentMonthName = BLN_LIST[(now.getMonth() - 6 + 12) % 12]; // Translate Javascript Jul-Jun cycle
+            
+            // Calculate Total income of this month
+            const currentYearStr = getActiveSchoolYear();
+            const paymentsThisMonth = state.paymentHistory.filter(p => p.tahunPelajaran === currentYearStr && p.bulan === currentMonthName);
+            const totalBayarBulanIni = paymentsThisMonth.reduce((sum, item) => sum + item.nominal, 0);
+            document.getElementById('stat-total-bayar').textContent = formatRupiah(totalBayarBulanIni);
+
+            // Calculate Lunas vs Menunggak counts for the Active Month of Current TP
+            let lunasCount = 0;
+            let menunggakCount = 0;
+            let totalArrearsEstim = 0;
+
+            const activeTP = getActiveSchoolYear();
+            const costPerMonth = getTuitionNominal(activeTP);
+
+            state.siswaList.forEach(siswa => {
+                if (siswa.status !== 'Aktif') return;
+                
+                // Check if this student paid this month
+                const paidThisMonth = state.paymentHistory.some(p => p.nis === siswa.nis && p.tahunPelajaran === activeTP && p.bulan === currentMonthName);
+                if (paidThisMonth) {
+                    lunasCount++;
+                } else {
+                    menunggakCount++;
+                    totalArrearsEstim += costPerMonth;
+                }
+            });
+
+            document.getElementById('stat-siswa-lunas').textContent = lunasCount;
+            document.getElementById('stat-siswa-menunggak').textContent = menunggakCount;
+            document.getElementById('stat-total-tunggakan').textContent = formatRupiah(totalArrearsEstim);
+
+            // Render Recent payments in table
+            const recentContainer = document.getElementById('dash-recent-payments-table');
+            recentContainer.innerHTML = "";
+            
+            const slicePayments = state.paymentHistory.slice(0, 5); // top 5
+            if (slicePayments.length === 0) {
+                recentContainer.innerHTML = `<tr><td colspan="5" class="py-4 text-center text-slate-400">Tidak ada transaksi terbaru.</td></tr>`;
+            } else {
+                slicePayments.forEach(p => {
+                    recentContainer.innerHTML += `
+                        <tr class="border-b border-slate-50 hover:bg-slate-50">
+                            <td class="py-3 font-semibold text-slate-800">${p.id}</td>
+                            <td class="py-3">${p.nama} (${p.kelas})</td>
+                            <td class="py-3">${p.bulan} ${p.tahunPelajaran}</td>
+                            <td class="py-3 font-bold text-emerald-600">${formatRupiah(p.nominal)}</td>
+                            <td class="py-3 text-right">
+                                <button onclick="viewReceipt('${p.id}')" class="px-2 py-1 bg-slate-100 hover:bg-slate-200 rounded text-[10px] font-bold"><i class="fa-solid fa-file-invoice"></i> Bukti</button>
+                            </td>
+                        </tr>
+                    `;
+                });
+            }
+        }
+
+        // --- 9. DATA SISWA MANAGEMENT ---
+        let currentSiswaPage = 1;
+        const rowsPerSiswaPage = 10;
+
+        function renderSiswaTable() {
+            const filterClass = document.getElementById('filter-siswa-kelas').value;
+            const searchVal = document.getElementById('search-siswa-input').value.toLowerCase().trim();
+
+            let list = state.siswaList;
+
+            // Apply filter class
+            if (filterClass) {
+                list = list.filter(s => s.kelas === filterClass);
+            }
+
+            // Apply search
+            if (searchVal) {
+                list = list.filter(s => s.nis.toLowerCase().includes(searchVal) || s.nama.toLowerCase().includes(searchVal) || s.ortu.toLowerCase().includes(searchVal));
+            }
+
+            // Pagination calculations
+            const totalRows = list.length;
+            const totalPages = Math.ceil(totalRows / rowsPerSiswaPage) || 1;
+            if (currentSiswaPage > totalPages) currentSiswaPage = totalPages;
+
+            const startIndex = (currentSiswaPage - 1) * rowsPerSiswaPage;
+            const pageData = list.slice(startIndex, startIndex + rowsPerSiswaPage);
+
+            // Render Rows
+            const container = document.getElementById('siswa-table-body');
+            container.innerHTML = "";
+
+            if (pageData.length === 0) {
+                container.innerHTML = `<tr><td colspan="9" class="p-8 text-center text-slate-400">Tidak ada data siswa ditemukan.</td></tr>`;
+            } else {
+                pageData.forEach((s) => {
+                    const trueIndex = state.siswaList.findIndex(item => item.nis === s.nis);
+                    const statusColor = s.status === 'Aktif' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-800';
+                    container.innerHTML += `
+                        <tr class="border-b border-slate-100 hover:bg-slate-50/50">
+                            <td class="p-3 font-semibold text-slate-700">${s.nis} <span class="block text-[9px] text-slate-400">${s.nisn}</span></td>
+                            <td class="p-3 font-bold text-slate-900">${s.nama}</td>
+                            <td class="p-3">${s.jk}</td>
+                            <td class="p-3"><span class="px-2 py-0.5 bg-slate-100 border border-slate-200 rounded font-bold">${s.kelas}</span></td>
+                            <td class="p-3">${s.tahunMasuk}</td>
+                            <td class="p-3">${s.ortu}</td>
+                            <td class="p-3"><a href="https://wa.me/${s.hp.replace(/[^0-9]/g, '')}" target="_blank" class="text-emerald-600 hover:underline"><i class="fa-brands fa-whatsapp text-emerald-500"></i> ${s.hp}</a></td>
+                            <td class="p-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${statusColor}">${s.status}</span></td>
+                            <td class="p-3 text-right space-x-1 whitespace-nowrap">
+                                <button onclick="quickViewCard('${s.nis}')" class="px-2 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 rounded text-[10px] font-bold" title="Lihat Kartu SPP"><i class="fa-solid fa-id-card"></i> Kartu</button>
+                                <button onclick="openModalSiswa('edit', ${trueIndex})" class="px-2 py-1 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded text-[10px] font-bold" title="Edit Data"><i class="fa-solid fa-pen"></i></button>
+                                <button onclick="handleDeleteSiswa(${trueIndex})" class="px-2 py-1 bg-red-50 hover:bg-red-100 text-red-700 rounded text-[10px] font-bold admin-only" title="Hapus"><i class="fa-solid fa-trash-can"></i></button>
+                            </td>
+                        </tr>
+                    `;
+                });
+            }
+
+            // Pagination Controls UI
+            document.getElementById('siswa-pagination-text').textContent = `Menampilkan ${totalRows === 0 ? 0 : startIndex + 1} - ${Math.min(startIndex + rowsPerSiswaPage, totalRows)} dari ${totalRows} data`;
+            
+            const pagControls = document.getElementById('siswa-pagination-controls');
+            pagControls.innerHTML = "";
+            
+            // Previous button
+            pagControls.innerHTML += `<button onclick="changeSiswaPage(${currentSiswaPage - 1})" ${currentSiswaPage === 1 ? 'disabled' : ''} class="px-2 py-1 rounded bg-slate-200 hover:bg-slate-300 text-slate-600 text-[10px] disabled:opacity-50">Sblm</button>`;
+            
+            // Numbers
+            for(let i=1; i<=totalPages; i++) {
+                if(i === currentSiswaPage) {
+                    pagControls.innerHTML += `<span class="px-2.5 py-1 rounded bg-emerald-600 text-white text-[10px] font-bold">${i}</span>`;
+                } else {
+                    pagControls.innerHTML += `<button onclick="changeSiswaPage(${i})" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px]">${i}</button>`;
+                }
+            }
+            
+            // Next button
+            pagControls.innerHTML += `<button onclick="changeSiswaPage(${currentSiswaPage + 1})" ${currentSiswaPage === totalPages ? 'disabled' : ''} class="px-2 py-1 rounded bg-slate-200 hover:bg-slate-300 text-slate-600 text-[10px] disabled:opacity-50">Slnjt</button>`;
+        }
+
+        function changeSiswaPage(page) {
+            currentSiswaPage = page;
+            renderSiswaTable();
+        }
+
+        // Open Dialog Siswa Add/Edit
+        function openModalSiswa(mode, idx = null) {
+            const modal = document.getElementById('modal-siswa');
+            modal.classList.remove('hidden');
+
+            if (mode === 'add') {
+                document.getElementById('modal-siswa-title').textContent = "Tambah Data Siswa Baru";
+                document.getElementById('siswa-edit-index').value = "";
+                document.getElementById('form-siswa-editor').reset();
+            } else {
+                document.getElementById('modal-siswa-title').textContent = "Ubah Informasi Siswa";
+                document.getElementById('siswa-edit-index').value = idx;
+                
+                const s = state.siswaList[idx];
+                document.getElementById('siswa-nis').value = s.nis;
+                document.getElementById('siswa-nisn').value = s.nisn;
+                document.getElementById('siswa-nama').value = s.nama;
+                document.getElementById('siswa-jk').value = s.jk;
+                document.getElementById('siswa-kelas').value = s.kelas;
+                document.getElementById('siswa-tahun-masuk').value = s.tahunMasuk;
+                document.getElementById('siswa-ortu').value = s.ortu;
+                document.getElementById('siswa-hp').value = s.hp;
+                document.getElementById('siswa-alamat').value = s.alamat;
+                document.getElementById('siswa-status').value = s.status;
+            }
+        }
+
+        function closeModalSiswa() {
+            document.getElementById('modal-siswa').classList.add('hidden');
+        }
+
+        function handleSaveSiswa(e) {
+            e.preventDefault();
+            const idxVal = document.getElementById('siswa-edit-index').value;
+            
+            const siswaObj = {
+                nis: document.getElementById('siswa-nis').value.trim(),
+                nisn: document.getElementById('siswa-nisn').value.trim(),
+                nama: document.getElementById('siswa-nama').value.trim(),
+                jk: document.getElementById('siswa-jk').value,
+                kelas: document.getElementById('siswa-kelas').value,
+                tahunMasuk: document.getElementById('siswa-tahun-masuk').value.trim(),
+                ortu: document.getElementById('siswa-ortu').value.trim(),
+                hp: document.getElementById('siswa-hp').value.trim(),
+                alamat: document.getElementById('siswa-alamat').value.trim(),
+                status: document.getElementById('siswa-status').value
+            };
+
+            if (idxVal === "") {
+                // Add Mode
+                // Prevent duplicate NIS
+                if (state.siswaList.some(s => s.nis === siswaObj.nis)) {
+                    showToast("Siswa dengan NIS tersebut sudah terdaftar!", "danger");
+                    return;
+                }
+                state.siswaList.push(siswaObj);
+                writeLog(`Menambahkan siswa baru: ${siswaObj.nama} (${siswaObj.nis})`);
+                showToast("Siswa berhasil ditambahkan!", "success");
+            } else {
+                // Edit Mode
+                const origin = state.siswaList[idxVal];
+                state.siswaList[idxVal] = siswaObj;
+                writeLog(`Mengubah informasi siswa: ${origin.nama} menjadi ${siswaObj.nama}`);
+                showToast("Data siswa berhasil diperbarui!", "success");
+            }
+
+            saveDatabase();
+            closeModalSiswa();
+            renderSiswaTable();
+        }
+
+        function handleDeleteSiswa(idx) {
+            const s = state.siswaList[idx];
+            if (confirm(`Apakah Anda yakin ingin menghapus siswa ${s.nama} (${s.nis})? Seluruh data riwayat pembayaran siswa juga akan dipertahankan tapi tidak terhubung.`)) {
+                writeLog(`Menghapus data siswa: ${s.nama} (${s.nis})`);
+                state.siswaList.splice(idx, 1);
+                saveDatabase();
+                showToast("Siswa berhasil dihapus dari sistem.", "success");
+                renderSiswaTable();
+            }
+        }
+
+        // Direct view payment card from student table
+        function quickViewCard(nis) {
+            switchTab('kartu');
+            document.getElementById('kartu-siswa-select').value = nis;
+            renderStudentCard();
+        }
+
+        // Download CSV Excel Template
+        function downloadSiswaTemplate() {
+            const headers = "NIS,NISN,Nama,Jenis Kelamin,Kelas,Tahun Masuk,Nama Orang Tua,No HP,Alamat\n";
+            const sampleRow = "1005,0098765405,Andi Prasetyo,L,7A,2026,Budi Prasetyo,08123456789,Moga Pemalang\n";
+            const blob = new Blob([headers + sampleRow], { type: 'text/csv;charset=utf-8;' });
+            
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.setAttribute("download", "template_import_siswa_muh_moga.csv");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast("Template CSV Excel berhasil diunduh.", "success");
+        }
+
+        // Import CSV file (excel compatible)
+        function handleImportSiswa(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                const text = evt.target.result;
+                const lines = text.split("\n");
+                let successCount = 0;
+                let skipCount = 0;
+
+                for (let i = 1; i < lines.length; i++) {
+                    const line = lines[i].trim();
+                    if (!line) continue;
+
+                    // Parse comma separated values
+                    const cols = line.split(",");
+                    if (cols.length < 8) {
+                        skipCount++;
+                        continue;
+                    }
+
+                    const sObj = {
+                        nis: cols[0].trim(),
+                        nisn: cols[1].trim(),
+                        nama: cols[2].trim(),
+                        jk: cols[3].trim().toUpperCase(),
+                        kelas: cols[4].trim(),
+                        tahunMasuk: cols[5].trim(),
+                        ortu: cols[6].trim(),
+                        hp: cols[7].trim(),
+                        alamat: cols[8] ? cols[8].trim() : "",
+                        status: "Aktif"
+                    };
+
+                    // Validate duplicate NIS
+                    if (state.siswaList.some(s => s.nis === sObj.nis)) {
+                        skipCount++;
+                        continue;
+                    }
+
+                    state.siswaList.push(sObj);
+                    successCount++;
+                }
+
+                writeLog(`Impor massal sukses. ${successCount} siswa diimpor, ${skipCount} dilewati/gagal.`);
+                showToast(`Impor Sukses! ${successCount} siswa terdaftar, ${skipCount} dilewati.`, "success");
+                saveDatabase();
+                renderSiswaTable();
+                e.target.value = ""; // reset input
+            };
+            reader.readAsText(file);
+        }
+
+        // Export All Students to CSV Excel
+        function exportSiswaToCSV() {
+            let csv = "NIS,NISN,Nama,Jenis Kelamin,Kelas,Tahun Masuk,Nama Orang Tua,No HP,Alamat,Status\n";
+            state.siswaList.forEach(s => {
+                csv += `"${s.nis}","${s.nisn}","${s.nama}","${s.jk}","${s.kelas}","${s.tahunMasuk}","${s.ortu}","${s.hp}","${s.alamat}","${s.status}"\n`;
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.setAttribute("download", "data_siswa_smp_muh_moga.csv");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast("Database siswa berhasil diekspor ke Excel (CSV).", "success");
+        }
+
+        // --- 10. MASTER BIAYA SPP LOGIC ---
+        function renderBiayaSppTable() {
+            const container = document.getElementById('biayapp-table-body');
+            container.innerHTML = "";
+
+            if (state.biayaSppList.length === 0) {
+                container.innerHTML = `<tr><td colspan="4" class="p-8 text-center text-slate-400">Belum ada aturan biaya SPP. Tambah baru di atas.</td></tr>`;
+            } else {
+                state.biayaSppList.forEach((b, idx) => {
+                    container.innerHTML += `
+                        <tr class="border-b border-slate-100 hover:bg-slate-50">
+                            <td class="p-4 font-bold text-slate-800">${b.tahun}</td>
+                            <td class="p-4 font-semibold text-emerald-600">${formatRupiah(b.nominal)}</td>
+                            <td class="p-4 text-slate-500">Sistem Akuntansi Keuangan</td>
+                            <td class="p-4 text-right space-x-1">
+                                <button onclick="handleDeleteBiaya(${idx})" class="px-2.5 py-1 bg-red-50 hover:bg-red-100 text-red-700 rounded text-xs font-bold"><i class="fa-solid fa-trash"></i></button>
+                            </td>
+                        </tr>
+                    `;
+                });
+            }
+        }
+
+        function openModalBiaya() {
+            const selectTP = document.getElementById('biaya-tahun');
+            selectTP.innerHTML = "";
+            state.tahunPelajaranList.forEach(t => {
+                selectTP.innerHTML += `<option value="${t.nama}">${t.nama}</option>`;
+            });
+
+            document.getElementById('modal-biayapp').classList.remove('hidden');
+        }
+
+        function closeModalBiaya() {
+            document.getElementById('modal-biayapp').classList.add('hidden');
+        }
+
+        function handleSaveBiaya(e) {
+            e.preventDefault();
+            const tp = document.getElementById('biaya-tahun').value;
+            const nom = parseInt(document.getElementById('biaya-nominal').value, 10);
+
+            // Prevent duplicate TP
+            const existIdx = state.biayaSppList.findIndex(b => b.tahun === tp);
+            if (existIdx !== -1) {
+                state.biayaSppList[existIdx].nominal = nom;
+                writeLog(`Memperbarui nominal SPP TP ${tp} menjadi ${formatRupiah(nom)}`);
+                showToast("Biaya SPP diperbarui!", "success");
+            } else {
+                state.biayaSppList.push({ tahun: tp, nominal: nom });
+                writeLog(`Menambahkan nominal SPP baru TP ${tp} senilai ${formatRupiah(nom)}`);
+                showToast("Biaya SPP berhasil didaftarkan!", "success");
+            }
+
+            saveDatabase();
+            closeModalBiaya();
+            renderBiayaSppTable();
+        }
+
+        function handleDeleteBiaya(idx) {
+            const b = state.biayaSppList[idx];
+            if (confirm(`Hapus aturan biaya SPP untuk Tahun Pelajaran ${b.tahun}?`)) {
+                writeLog(`Menghapus aturan biaya SPP TP ${b.tahun}`);
+                state.biayaSppList.splice(idx, 1);
+                saveDatabase();
+                showToast("Biaya SPP dihapus.", "success");
+                renderBiayaSppTable();
+            }
+        }
+
+        // --- 11. PAYMENT ENTRI & HISTORY LOGIC ---
+        function initPembayaranForm() {
+            // Set date to today
+            const today = new Date().toISOString().substring(0, 10);
+            document.getElementById('pay-date').value = today;
+
+            // Fill student dropdown (Only active students)
+            const selSiswa = document.getElementById('pay-siswa-select');
+            selSiswa.innerHTML = `<option value="">-- Pilih Siswa --</option>`;
+            state.siswaList.filter(s => s.status === 'Aktif').forEach(s => {
+                selSiswa.innerHTML += `<option value="${s.nis}">${s.nis} - ${s.nama} (${s.kelas})</option>`;
+            });
+
+            // Fill active officer name
+            document.getElementById('pay-petugas').value = state.currentUser ? state.currentUser.nama : 'Operator';
+
+            // Clear calculations
+            document.getElementById('pay-kelas').value = "";
+            document.getElementById('pay-tahun').value = "";
+            document.getElementById('pay-nominal').value = "";
+            document.getElementById('pay-bulan-select').innerHTML = `<option value="">-- Pilih Bulan --</option>`;
+
+            renderPaymentHistory();
+        }
+
+        function onPaymentSiswaChanged() {
+            const nis = document.getElementById('pay-siswa-select').value;
+            if(!nis) return;
+
+            const siswa = state.siswaList.find(s => s.nis === nis);
+            if (!siswa) return;
+
+            document.getElementById('pay-kelas').value = siswa.kelas;
+            
+            const activeTP = getActiveSchoolYear();
+            document.getElementById('pay-tahun').value = activeTP;
+
+            // Load month options. Exclude ALREADY paid months for this student in this TP.
+            const paidMonths = state.paymentHistory
+                .filter(p => p.nis === nis && p.tahunPelajaran === activeTP)
+                .map(p => p.bulan);
+
+            const selBulan = document.getElementById('pay-bulan-select');
+            selBulan.innerHTML = `<option value="">-- Pilih Bulan --</option>`;
+
+            BLN_LIST.forEach(bln => {
+                const isPaid = paidMonths.includes(bln);
+                selBulan.innerHTML += `<option value="${bln}" ${isPaid ? 'disabled class="text-red-500 font-semibold bg-red-50"' : ''}>${bln} ${isPaid ? ' - [LUNAS]' : ''}</option>`;
+            });
+
+            calculateTuitionAmount();
+        }
+
+        function calculateTuitionAmount() {
+            const activeTP = getActiveSchoolYear();
+            const nominal = getTuitionNominal(activeTP);
+            document.getElementById('pay-nominal').value = nominal;
+        }
+
+        function generateTransactionID() {
+            const now = new Date();
+            const yyyy = now.getFullYear();
+            const mm = String(now.getMonth() + 1).padStart(2, '0');
+            const dd = String(now.getDate()).padStart(2, '0');
+            const dateStr = `${yyyy}${mm}${dd}`;
+
+            // Count payments today
+            const todayPrefix = `SPP-${dateStr}`;
+            const countToday = state.paymentHistory.filter(p => p.id.startsWith(todayPrefix)).length;
+            const nextIndex = String(countToday + 1).padStart(4, '0');
+
+            return `${todayPrefix}-${nextIndex}`;
+        }
+
+        function handleProcessPayment(e) {
+            e.preventDefault();
+            const date = document.getElementById('pay-date').value;
+            const nis = document.getElementById('pay-siswa-select').value;
+            const bln = document.getElementById('pay-bulan-select').value;
+            const nominal = parseInt(document.getElementById('pay-nominal').value, 10);
+            
+            if(!nis || !bln) {
+                showToast("Pilih siswa dan bulan yang valid!", "danger");
+                return;
+            }
+
+            const siswa = state.siswaList.find(s => s.nis === nis);
+            const activeTP = getActiveSchoolYear();
+
+            // Double check validation
+            const isExist = state.paymentHistory.some(p => p.nis === nis && p.tahunPelajaran === activeTP && p.bulan === bln);
+            if (isExist) {
+                showToast(`Siswa ini sudah melunasi SPP bulan ${bln} TA ${activeTP}!`, "danger");
+                return;
+            }
+
+            const transID = generateTransactionID();
+            const newPaymentObj = {
+                id: transID,
+                tanggal: date,
+                nis: nis,
+                nama: siswa.nama,
+                kelas: siswa.kelas,
+                tahunPelajaran: activeTP,
+                bulan: bln,
+                nominal: nominal,
+                metode: "Tunai",
+                petugas: state.currentUser ? state.currentUser.nama : "Operator TU"
+            };
+
+            state.paymentHistory.unshift(newPaymentObj);
+            writeLog(`Proses Pembayaran Sukses: ${transID} untuk siswa ${siswa.nama} (Bulan ${bln})`);
+            saveDatabase();
+            showToast(`Transaksi ${transID} Sukses diproses!`, "success");
+
+            // Open Invoice automatically
+            viewReceipt(transID);
+
+            // Reload form & list
+            initPembayaranForm();
+        }
+
+        function renderPaymentHistory() {
+            const query = document.getElementById('search-payment-history').value.toLowerCase().trim();
+            const container = document.getElementById('payment-history-table');
+            container.innerHTML = "";
+
+            let list = state.paymentHistory;
+            if (query) {
+                list = list.filter(p => p.id.toLowerCase().includes(query) || p.nama.toLowerCase().includes(query) || p.nis.includes(query) || p.bulan.toLowerCase().includes(query));
+            }
+
+            if (list.length === 0) {
+                container.innerHTML = `<tr><td colspan="7" class="p-4 text-center text-slate-400">Tidak ada riwayat pembayaran.</td></tr>`;
+            } else {
+                list.forEach(p => {
+                    container.innerHTML += `
+                        <tr class="border-b border-slate-100 hover:bg-slate-50/50">
+                            <td class="p-3 font-bold text-slate-700">${p.id}</td>
+                            <td class="p-3">${p.tanggal}</td>
+                            <td class="p-3 font-semibold text-slate-900">${p.nama} <span class="block text-[9px] text-slate-400">Kelas ${p.kelas}</span></td>
+                            <td class="p-3"><span class="px-2 py-0.5 bg-emerald-50 text-emerald-800 rounded font-semibold text-[10px]">${p.bulan} ${p.tahunPelajaran}</span></td>
+                            <td class="p-3 font-bold text-emerald-600">${formatRupiah(p.nominal)}</td>
+                            <td class="p-3 text-slate-500">${p.petugas}</td>
+                            <td class="p-3 text-right space-x-1 whitespace-nowrap">
+                                <button onclick="viewReceipt('${p.id}')" class="px-2 py-1 bg-slate-100 hover:bg-slate-200 rounded text-[10px] font-bold"><i class="fa-solid fa-receipt"></i> Bukti</button>
+                                <button onclick="handleDeletePayment('${p.id}')" class="px-2 py-1 bg-red-50 hover:bg-red-100 text-red-700 rounded text-[10px] font-bold admin-only"><i class="fa-solid fa-trash"></i></button>
+                            </td>
+                        </tr>
+                    `;
+                });
+            }
+        }
+
+        function handleDeletePayment(id) {
+            if(confirm(`Apakah Anda yakin ingin MEMBATALKAN/MENGHAPUS transaksi pembayaran ${id}? Data keuangan dashboard & laporan akan ikut berubah.`)) {
+                const idx = state.paymentHistory.findIndex(p => p.id === id);
+                if (idx !== -1) {
+                    writeLog(`Membatalkan Transaksi Pembayaran: ${id}`);
+                    state.paymentHistory.splice(idx, 1);
+                    saveDatabase();
+                    showToast("Transaksi berhasil dihapus dari sistem.", "success");
+                    renderPaymentHistory();
+                }
+            }
+        }
+
+        // --- 12. INVOICE/RECEIPT SYSTEM ---
+        function viewReceipt(id) {
+            const p = state.paymentHistory.find(item => item.id === id);
+            if(!p) return;
+
+            document.getElementById('inv-id').textContent = p.id;
+            document.getElementById('inv-tgl').textContent = p.tanggal;
+            document.getElementById('inv-nama').textContent = p.nama;
+            document.getElementById('inv-nis').textContent = p.nis;
+            document.getElementById('inv-kelas-ta').textContent = `${p.kelas} / TA ${p.tahunPelajaran}`;
+            document.getElementById('inv-bulan').textContent = p.bulan;
+            document.getElementById('inv-metode').textContent = p.metode;
+            document.getElementById('inv-total').textContent = formatRupiah(p.nominal);
+            document.getElementById('inv-petugas').textContent = p.petugas;
+
+            // Open Receipt Modal
+            document.getElementById('modal-invoice').classList.remove('hidden');
+        }
+
+        function closeModalInvoice() {
+            document.getElementById('modal-invoice').classList.add('hidden');
+        }
+
+        function printInvoice() {
+            // Using modern frame print / layout
+            const printContent = document.getElementById('invoice-print-area').innerHTML;
+            const originalContent = document.body.innerHTML;
+            
+            document.body.innerHTML = `
+                <div style="padding: 40px; font-family: sans-serif; max-width: 450px; margin: auto;">
+                    ${printContent}
+                </div>
+            `;
+            window.print();
+            
+            // Restore app
+            window.location.reload();
+        }
+
+        // --- 13. KARTU SPP GENERATOR ---
+        function initKartuTab() {
+            const selSiswa = document.getElementById('kartu-siswa-select');
+            selSiswa.innerHTML = `<option value="">-- Pilih Siswa --</option>`;
+            state.siswaList.forEach(s => {
+                selSiswa.innerHTML += `<option value="${s.nis}">${s.nis} - ${s.nama} (${s.kelas}) [${s.status}]</option>`;
+            });
+            document.getElementById('kartu-view-area').classList.add('hidden');
+        }
+
+        function renderStudentCard() {
+            const nis = document.getElementById('kartu-siswa-select').value;
+            if(!nis) {
+                showToast("Pilih siswa terlebih dahulu!", "danger");
+                return;
+            }
+
+            const siswa = state.siswaList.find(s => s.nis === nis);
+            if (!siswa) return;
+
+            // Fill Details
+            document.getElementById('card-detail-nama').textContent = `: ${siswa.nama}`;
+            document.getElementById('card-detail-nis').textContent = `: ${siswa.nis} / ${siswa.nisn}`;
+            document.getElementById('card-detail-kelas').textContent = `: ${siswa.kelas}`;
+            
+            const activeTP = getActiveSchoolYear();
+            document.getElementById('card-detail-tahun').textContent = `: ${activeTP}`;
+            document.getElementById('card-today-date').textContent = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+
+            // Generate Months Payment Status
+            const paidList = state.paymentHistory.filter(p => p.nis === nis && p.tahunPelajaran === activeTP);
+            const grid = document.getElementById('card-months-grid');
+            grid.innerHTML = "";
+
+            BLN_LIST.forEach(bln => {
+                const matchPayment = paidList.find(p => p.bulan === bln);
+                if (matchPayment) {
+                    grid.innerHTML += `
+                        <div class="bg-emerald-50 border-2 border-emerald-500 rounded-xl p-3 flex flex-col justify-between h-20 transition shadow-sm">
+                            <span class="text-[10px] font-bold text-slate-500 uppercase">${bln}</span>
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-extrabold text-emerald-800">✅ LUNAS</span>
+                                <span class="text-[9px] text-emerald-600 block">${matchPayment.tanggal.substring(5)}</span>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    grid.innerHTML += `
+                        <div class="bg-red-50 border-2 border-red-100 rounded-xl p-3 flex flex-col justify-between h-20 transition hover:border-red-300">
+                            <span class="text-[10px] font-bold text-slate-500 uppercase">${bln}</span>
+                            <span class="text-xs font-extrabold text-red-600">❌ BELUM BAYAR</span>
+                        </div>
+                    `;
+                }
+            });
+
+            // Mocking QR Code using SVG visually
+            const qr = document.getElementById('card-qrcode');
+            qr.innerHTML = `
+                <svg width="60" height="60" viewBox="0 0 29 29" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="29" height="29" fill="white"/>
+                    <path d="M0 0h7v7H0zm1 1v5h5V1zm1 1h3v3H2zm20-2h7v7h-7zm1 1v5h5V1zm1 1h3v3H24zM0 22h7v7H0zm1 1v5h5v-5zm1 1h3v3H2zm11-22h3v3h-3zm4 4h2v2h-2zm-4 4h3v3h-3zm4 4h2v2h-2zm-4 4h3v3h-3zm8-12h2v2h-2zm0 6h2v2h-2zm0 6h2v2h-2zm-6-2h2v2h-2zm0-6h2v2h-2zm-6 4h2v2h-2z" fill="#0f172a"/>
+                </svg>
+            `;
+
+            document.getElementById('kartu-view-area').classList.remove('hidden');
+        }
+
+        function printCard() {
+            window.print();
+        }
+
+        // --- 14. REPORTING / LAPORAN SYSTEM ---
+        function switchLaporanSubTab(type) {
+            state.activeLaporanSubTab = type;
+            saveDatabase();
+
+            // Set styling on buttons
+            const buttons = ["harian", "bulanan", "tahunan", "rekapkelas", "tunggakan"];
+            buttons.forEach(btn => {
+                const el = document.getElementById('btn-lap-' + btn);
+                if (btn === type) {
+                    el.className = "px-4 py-2 text-xs font-bold border-b-2 border-emerald-600 text-emerald-600";
+                } else {
+                    el.className = "px-4 py-2 text-xs font-medium text-slate-500 hover:text-slate-800";
+                }
+            });
+
+            renderLaporan();
+        }
+
+        function renderLaporan() {
+            const type = state.activeLaporanSubTab;
+            const filterContainer = document.getElementById('laporan-filter-container');
+            const header = document.getElementById('laporan-table-header');
+            const body = document.getElementById('laporan-table-body');
+            const footer = document.getElementById('laporan-table-footer');
+            const subTitle = document.getElementById('laporan-subtitle-period');
+
+            body.innerHTML = "";
+            footer.innerHTML = "";
+
+            if (type === 'harian') {
+                filterContainer.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        <label class="text-xs font-bold text-slate-600">Pilih Tanggal:</label>
+                        <input type="date" id="lap-harian-date" value="${new Date().toISOString().substring(0,10)}" onchange="renderLaporan()" class="p-2 border border-slate-200 rounded-lg text-xs outline-none">
+                    </div>
+                `;
+
+                const targetDate = document.getElementById('lap-harian-date').value;
+                subTitle.textContent = `Periode: Harian - Tanggal ${targetDate}`;
+
+                header.innerHTML = `
+                    <tr class="bg-slate-50 text-slate-500 border-b border-slate-200">
+                        <th class="p-3">ID Transaksi</th>
+                        <th class="p-3">Siswa</th>
+                        <th class="p-3">Kelas</th>
+                        <th class="p-3">Bulan SPP</th>
+                        <th class="p-3">Metode</th>
+                        <th class="p-3 text-right">Nominal</th>
+                    </tr>
+                `;
+
+                const list = state.paymentHistory.filter(p => p.tanggal === targetDate);
+                let total = 0;
+
+                if (list.length === 0) {
+                    body.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-slate-400">Tidak ada transaksi pembayaran pada tanggal ini.</td></tr>`;
+                } else {
+                    list.forEach(p => {
+                        total += p.nominal;
+                        body.innerHTML += `
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-800">${p.id}</td>
+                                <td class="p-3 font-semibold text-slate-900">${p.nama}</td>
+                                <td class="p-3">${p.kelas}</td>
+                                <td class="p-3">${p.bulan} (${p.tahunPelajaran})</td>
+                                <td class="p-3">${p.metode}</td>
+                                <td class="p-3 text-right font-bold text-emerald-600">${formatRupiah(p.nominal)}</td>
+                            </tr>
+                        `;
+                    });
+
+                    footer.innerHTML = `
+                        <tr>
+                            <td colspan="5" class="p-3 text-right">TOTAL PEMASUKAN</td>
+                            <td class="p-3 text-right text-emerald-600">${formatRupiah(total)}</td>
+                        </tr>
+                    `;
+                }
+
+            } else if (type === 'bulanan') {
+                const activeTP = getActiveSchoolYear();
+                filterContainer.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-semibold text-slate-600">Tahun Pelajaran: <strong class="text-slate-800">${activeTP}</strong></span>
+                    </div>
+                `;
+                subTitle.textContent = `Periode: Bulanan - TA ${activeTP}`;
+
+                header.innerHTML = `
+                    <tr class="bg-slate-50 text-slate-500 border-b border-slate-200">
+                        <th class="p-4">Bulan Ajaran</th>
+                        <th class="p-4">Jumlah Transaksi</th>
+                        <th class="p-4 text-right">Total Pendapatan</th>
+                    </tr>
+                `;
+
+                let grandTotal = 0;
+                let grandCount = 0;
+
+                BLN_LIST.forEach(bln => {
+                    const list = state.paymentHistory.filter(p => p.tahunPelajaran === activeTP && p.bulan === bln);
+                    const sum = list.reduce((a, c) => a + c.nominal, 0);
+                    const count = list.length;
+                    grandTotal += sum;
+                    grandCount += count;
+
+                    body.innerHTML += `
+                        <tr class="hover:bg-slate-50">
+                            <td class="p-4 font-bold text-slate-800">${bln}</td>
+                            <td class="p-4 font-medium text-slate-600">${count} Transaksi</td>
+                            <td class="p-4 text-right font-bold text-emerald-600">${formatRupiah(sum)}</td>
+                        </tr>
+                    `;
+                });
+
+                footer.innerHTML = `
+                    <tr>
+                        <td class="p-4">TOTAL TA ${activeTP}</td>
+                        <td class="p-4">${grandCount} Transaksi</td>
+                        <td class="p-4 text-right text-emerald-600">${formatRupiah(grandTotal)}</td>
+                    </tr>
+                `;
+
+            } else if (type === 'tahunan') {
+                filterContainer.innerHTML = `<span class="text-xs text-slate-500">Menampilkan pendapatan bersih tahunan global.</span>`;
+                subTitle.textContent = `Periode: Tahunan`;
+
+                header.innerHTML = `
+                    <tr class="bg-slate-50 text-slate-500 border-b border-slate-200">
+                        <th class="p-4">Tahun Pelajaran</th>
+                        <th class="p-4 text-right">Total Penerimaan SPP</th>
+                    </tr>
+                `;
+
+                let grandTotal = 0;
+                state.tahunPelajaranList.forEach(tp => {
+                    const list = state.paymentHistory.filter(p => p.tahunPelajaran === tp.nama);
+                    const sum = list.reduce((a,c) => a+c.nominal, 0);
+                    grandTotal += sum;
+
+                    body.innerHTML += `
+                        <tr class="hover:bg-slate-50">
+                            <td class="p-4 font-bold text-slate-800">Tahun Pelajaran ${tp.nama} ${tp.aktif ? '<span class="ml-2 text-[10px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full font-bold">Aktif</span>' : ''}</td>
+                            <td class="p-4 text-right font-bold text-emerald-600">${formatRupiah(sum)}</td>
+                        </tr>
+                    `;
+                });
+
+                footer.innerHTML = `
+                    <tr>
+                        <td class="p-4">AKUMULASI TOTAL PENDAPATAN</td>
+                        <td class="p-4 text-right text-emerald-600">${formatRupiah(grandTotal)}</td>
+                    </tr>
+                `;
+
+            } else if (type === 'rekapkelas') {
+                const activeTP = getActiveSchoolYear();
+                filterContainer.innerHTML = `<span class="text-xs text-slate-500">Rekapitulasi pembayaran per-kelas untuk tahun pelajaran aktif (${activeTP}).</span>`;
+                subTitle.textContent = `Periode: Rekap Kelas - TA ${activeTP}`;
+
+                header.innerHTML = `
+                    <tr class="bg-slate-50 text-slate-500 border-b border-slate-200">
+                        <th class="p-4">Kelas</th>
+                        <th class="p-4">Total Siswa</th>
+                        <th class="p-4">Lunas Sesi Ini</th>
+                        <th class="p-4">Menunggak Sesi Ini</th>
+                        <th class="p-4 text-right">Total Pembayaran Masuk</th>
+                    </tr>
+                `;
+
+                const kelasOptions = ["7A", "7B", "8A", "8B", "9A", "9B"];
+                let sumSiswa = 0;
+                let sumLunas = 0;
+                let sumTunggak = 0;
+                let sumPemasukan = 0;
+
+                const currentMonthName = BLN_LIST[(new Date().getMonth() - 6 + 12) % 12];
+
+                kelasOptions.forEach(kls => {
+                    const totalSiswaKelas = state.siswaList.filter(s => s.kelas === kls && s.status === 'Aktif').length;
+                    
+                    // Count lunas for active month
+                    let lunas = 0;
+                    state.siswaList.filter(s => s.kelas === kls && s.status === 'Aktif').forEach(s => {
+                        const paid = state.paymentHistory.some(p => p.nis === s.nis && p.tahunPelajaran === activeTP && p.bulan === currentMonthName);
+                        if (paid) lunas++;
+                    });
+
+                    const menunggak = totalSiswaKelas - lunas;
+
+                    // Total cash entered for this class in active TP
+                    const totalBayarKls = state.paymentHistory
+                        .filter(p => p.kelas === kls && p.tahunPelajaran === activeTP)
+                        .reduce((a,c) => a+c.nominal, 0);
+
+                    sumSiswa += totalSiswaKelas;
+                    sumLunas += lunas;
+                    sumTunggak += menunggak;
+                    sumPemasukan += totalBayarKls;
+
+                    body.innerHTML += `
+                        <tr class="hover:bg-slate-50">
+                            <td class="p-4 font-bold text-slate-800">Kelas ${kls}</td>
+                            <td class="p-4 font-semibold">${totalSiswaKelas} Siswa</td>
+                            <td class="p-4 text-green-600 font-medium">${lunas} Siswa</td>
+                            <td class="p-4 text-red-600 font-medium">${menunggak} Siswa</td>
+                            <td class="p-4 text-right font-bold text-emerald-600">${formatRupiah(totalBayarKls)}</td>
+                        </tr>
+                    `;
+                });
+
+                footer.innerHTML = `
+                    <tr>
+                        <td class="p-4">TOTAL REKAPITULASI</td>
+                        <td class="p-4">${sumSiswa} Siswa</td>
+                        <td class="p-4 text-green-600">${sumLunas} Siswa</td>
+                        <td class="p-4 text-red-600">${sumTunggak} Siswa</td>
+                        <td class="p-4 text-right text-emerald-600">${formatRupiah(sumPemasukan)}</td>
+                    </tr>
+                `;
+
+            } else if (type === 'tunggakan') {
+                filterContainer.innerHTML = `<span class="text-xs text-slate-500">Siswa yang memiliki tunggakan di Tahun Pelajaran Berjalan.</span>`;
+                subTitle.textContent = `Daftar Tunggakan Aktif`;
+
+                header.innerHTML = `
+                    <tr class="bg-slate-50 text-slate-500 border-b border-slate-200">
+                        <th class="p-3">Siswa</th>
+                        <th class="p-3">Kelas</th>
+                        <th class="p-3">Kontak Wali</th>
+                        <th class="p-3">Bulan Belum Dibayar</th>
+                        <th class="p-3 text-right">Estimasi Tunggakan</th>
+                    </tr>
+                `;
+
+                const activeTP = getActiveSchoolYear();
+                const cost = getTuitionNominal(activeTP);
+                let grandTunggakTotal = 0;
+                let countTunggakSiswa = 0;
+
+                state.siswaList.forEach(siswa => {
+                    if (siswa.status !== 'Aktif') return;
+
+                    // Get paid months
+                    const paidMonths = state.paymentHistory
+                        .filter(p => p.nis === siswa.nis && p.tahunPelajaran === activeTP)
+                        .map(p => p.bulan);
+
+                    // Find missing months
+                    const missingMonths = BLN_LIST.filter(bln => !paidMonths.includes(bln));
+                    if (missingMonths.length > 0) {
+                        const totalDebt = missingMonths.length * cost;
+                        grandTunggakTotal += totalDebt;
+                        countTunggakSiswa++;
+
+                        body.innerHTML += `
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3 font-bold text-slate-800">${siswa.nama} <span class="block text-[9px] text-slate-400">NIS ${siswa.nis}</span></td>
+                                <td class="p-3 font-semibold text-slate-700">${siswa.kelas}</td>
+                                <td class="p-3"><a href="https://wa.me/${siswa.hp}" target="_blank" class="text-emerald-600 hover:underline"><i class="fa-brands fa-whatsapp"></i> ${siswa.hp}</a></td>
+                                <td class="p-3 text-red-600 font-semibold text-[10px] max-w-[200px] truncate" title="${missingMonths.join(', ')}">${missingMonths.join(', ')}</td>
+                                <td class="p-3 text-right font-extrabold text-red-600">${formatRupiah(totalDebt)}</td>
+                            </tr>
+                        `;
+                    }
+                });
+
+                if (countTunggakSiswa === 0) {
+                    body.innerHTML = `<tr><td colspan="5" class="p-8 text-center text-slate-400">Selamat! Seluruh siswa aktif sudah melunasi semua tagihan SPP.</td></tr>`;
+                }
+
+                footer.innerHTML = `
+                    <tr>
+                        <td colspan="4" class="p-4 text-right text-red-600">TOTAL SELURUH TUNGGAKAN SISWA</td>
+                        <td class="p-4 text-right text-red-600">${formatRupiah(grandTunggakTotal)}</td>
+                    </tr>
+                `;
+            }
+        }
+
+        function exportLaporanCSV() {
+            const type = state.activeLaporanSubTab;
+            let csv = "LAPORAN SPP SMP MUHAMMADIYAH TERPADU MOGA\n\n";
+
+            if (type === 'harian') {
+                csv += "Tanggal,ID Transaksi,Nama Siswa,Kelas,Bulan SPP,Nominal\n";
+                const targetDate = document.getElementById('lap-harian-date').value;
+                state.paymentHistory.filter(p => p.tanggal === targetDate).forEach(p => {
+                    csv += `"${p.tanggal}","${p.id}","${p.nama}","${p.kelas}","${p.bulan}","${p.nominal}"\n`;
+                });
+            } else if (type === 'bulanan') {
+                csv += "Bulan,Tahun Pelajaran,Total Pendapatan\n";
+                const activeTP = getActiveSchoolYear();
+                BLN_LIST.forEach(bln => {
+                    const list = state.paymentHistory.filter(p => p.tahunPelajaran === activeTP && p.bulan === bln);
+                    const sum = list.reduce((a, c) => a + c.nominal, 0);
+                    csv += `"${bln}","${activeTP}","${sum}"\n`;
+                });
+            } else if (type === 'tahunan') {
+                csv += "Tahun Pelajaran,Total Penerimaan\n";
+                state.tahunPelajaranList.forEach(tp => {
+                    const list = state.paymentHistory.filter(p => p.tahunPelajaran === tp.nama);
+                    const sum = list.reduce((a,c) => a+c.nominal, 0);
+                    csv += `"${tp.nama}","${sum}"\n`;
+                });
+            } else if (type === 'rekapkelas') {
+                csv += "Kelas,Total Siswa,Total Pendapatan Masuk\n";
+                const activeTP = getActiveSchoolYear();
+                ["7A", "7B", "8A", "8B", "9A", "9B"].forEach(kls => {
+                    const totalBayarKls = state.paymentHistory
+                        .filter(p => p.kelas === kls && p.tahunPelajaran === activeTP)
+                        .reduce((a,c) => a+c.nominal, 0);
+                    csv += `"${kls}","${activeTP}","${totalBayarKls}"\n`;
+                });
+            } else if (type === 'tunggakan') {
+                csv += "Nama Siswa,Kelas,No HP Wali,Bulan Belum Dibayar,Total Tunggakan\n";
+                const activeTP = getActiveSchoolYear();
+                const cost = getTuitionNominal(activeTP);
+                state.siswaList.forEach(siswa => {
+                    if (siswa.status !== 'Aktif') return;
+                    const paidMonths = state.paymentHistory
+                        .filter(p => p.nis === siswa.nis && p.tahunPelajaran === activeTP)
+                        .map(p => p.bulan);
+                    const missingMonths = BLN_LIST.filter(bln => !paidMonths.includes(bln));
+                    if (missingMonths.length > 0) {
+                        const totalDebt = missingMonths.length * cost;
+                        csv += `"${siswa.nama}","${siswa.kelas}","${siswa.hp}","${missingMonths.join('|')}","${totalDebt}"\n`;
+                    }
+                });
+            }
+
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.setAttribute("download", `laporan_spp_${type}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast("Laporan berhasil diekspor ke Excel CSV.", "success");
+        }
+
+        // --- 15. TAHUN PELAJARAN SETTINGS ---
+        function renderTahunPelajaranTable() {
+            const container = document.getElementById('tahunpelajaran-table-body');
+            container.innerHTML = "";
+
+            state.tahunPelajaranList.forEach((t, idx) => {
+                container.innerHTML += `
+                    <tr class="border-b border-slate-100 hover:bg-slate-50">
+                        <td class="p-4 font-bold text-slate-800">${t.nama}</td>
+                        <td class="p-4">
+                            ${t.aktif 
+                                ? '<span class="px-3 py-1 bg-emerald-100 text-emerald-800 rounded-full font-bold text-xs">Aktif Berjalan</span>' 
+                                : '<button onclick="activateTahunPelajaran('+idx+')" class="px-3 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-full font-semibold text-xs transition">Aktifkan</button>'
+                            }
+                        </td>
+                        <td class="p-4 text-right">
+                            <button onclick="handleDeleteTahun(${idx})" class="px-2 py-1 bg-red-50 hover:bg-red-100 text-red-700 rounded text-xs" ${t.aktif ? 'disabled' : ''}><i class="fa-solid fa-trash-can"></i></button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function openModalTahun() {
+            document.getElementById('modal-tahunpelajaran').classList.remove('hidden');
+        }
+
+        function closeModalTahun() {
+            document.getElementById('modal-tahunpelajaran').classList.add('hidden');
+        }
+
+        function handleSaveTahun(e) {
+            e.preventDefault();
+            const nama = document.getElementById('tp-nama').value.trim();
+            const aktif = document.getElementById('tp-aktif').value === "true";
+
+            // Prevent empty or duplicate names
+            if (state.tahunPelajaranList.some(t => t.nama === nama)) {
+                showToast("Tahun pelajaran sudah ada!", "danger");
+                return;
+            }
+
+            if (aktif) {
+                // Deactivate all first
+                state.tahunPelajaranList.forEach(t => t.aktif = false);
+            }
+
+            state.tahunPelajaranList.push({ nama: nama, aktif: aktif });
+            writeLog(`Menambahkan Tahun Pelajaran baru: ${nama}`);
+            saveDatabase();
+            closeModalTahun();
+            renderTahunPelajaranTable();
+            showToast("Tahun pelajaran berhasil didaftarkan.", "success");
+        }
+
+        function activateTahunPelajaran(idx) {
+            state.tahunPelajaranList.forEach(t => t.aktif = false);
+            state.tahunPelajaranList[idx].aktif = true;
+            writeLog(`Mengaktifkan Tahun Pelajaran: ${state.tahunPelajaranList[idx].nama}`);
+            saveDatabase();
+            renderTahunPelajaranTable();
+            showToast("Tahun Pelajaran Berjalan berhasil diubah!", "success");
+        }
+
+        function handleDeleteTahun(idx) {
+            const t = state.tahunPelajaranList[idx];
+            if(confirm(`Yakin ingin menghapus Tahun Pelajaran ${t.nama}?`)) {
+                writeLog(`Menghapus Tahun Pelajaran ${t.nama}`);
+                state.tahunPelajaranList.splice(idx, 1);
+                saveDatabase();
+                renderTahunPelajaranTable();
+                showToast("Tahun pelajaran dihapus.", "success");
+            }
+        }
+
+        // --- 16. USER ACCESS CONTROL LOGIC ---
+        function renderUsersTable() {
+            const container = document.getElementById('users-table-body');
+            container.innerHTML = "";
+
+            state.users.forEach((u, idx) => {
+                container.innerHTML += `
+                    <tr class="border-b border-slate-100 hover:bg-slate-50">
+                        <td class="p-4 font-bold text-slate-800">${u.username}</td>
+                        <td class="p-4 font-semibold text-slate-700">${u.nama}</td>
+                        <td class="p-4"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${u.role === 'admin' ? 'bg-blue-100 text-blue-800' : 'bg-orange-100 text-orange-800'} uppercase">${u.role}</span></td>
+                        <td class="p-4 text-right space-x-1">
+                            <button onclick="openModalUser('edit', ${idx})" class="px-2 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded text-xs font-semibold">Ubah</button>
+                            <button onclick="handleDeleteUser(${idx})" class="px-2 py-1 bg-red-50 hover:bg-red-100 text-red-700 rounded text-xs" ${state.currentUser.username === u.username ? 'disabled' : ''}><i class="fa-solid fa-trash"></i></button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function openModalUser(mode, idx = null) {
+            document.getElementById('modal-user').classList.remove('hidden');
+            if (mode === 'add') {
+                document.getElementById('modal-user-title').textContent = "Tambah Akun Petugas Baru";
+                document.getElementById('user-edit-index').value = "";
+                document.getElementById('usr-username').value = "";
+                document.getElementById('usr-username').readOnly = false;
+                document.getElementById('usr-nama').value = "";
+                document.getElementById('usr-role').value = "operator";
+                document.getElementById('usr-pass').value = "";
+                document.getElementById('usr-pass-container').classList.remove('hidden');
+            } else {
+                document.getElementById('modal-user-title').textContent = "Ubah Detail Akun Petugas";
+                document.getElementById('user-edit-index').value = idx;
+                
+                const u = state.users[idx];
+                document.getElementById('usr-username').value = u.username;
+                document.getElementById('usr-username').readOnly = true;
+                document.getElementById('usr-nama').value = u.nama;
+                document.getElementById('usr-role').value = u.role;
+                document.getElementById('usr-pass').value = u.pass;
+            }
+        }
+
+        function closeModalUser() {
+            document.getElementById('modal-user').classList.add('hidden');
+        }
+
+        function handleSaveUser(e) {
+            e.preventDefault();
+            const idxVal = document.getElementById('user-edit-index').value;
+            
+            const uObj = {
+                username: document.getElementById('usr-username').value.trim().toLowerCase(),
+                nama: document.getElementById('usr-nama').value.trim(),
+                role: document.getElementById('usr-role').value,
+                pass: document.getElementById('usr-pass').value
+            };
+
+            if (idxVal === "") {
+                // Add
+                if (state.users.some(u => u.username === uObj.username)) {
+                    showToast("Username sudah digunakan!", "danger");
+                    return;
+                }
+                state.users.push(uObj);
+                writeLog(`Menambahkan petugas baru: ${uObj.nama} (${uObj.username})`);
+            } else {
+                // Edit
+                state.users[idxVal] = uObj;
+                writeLog(`Mengubah detail petugas: ${uObj.nama}`);
+            }
+
+            saveDatabase();
+            closeModalUser();
+            renderUsersTable();
+            showToast("Data akun disimpan.", "success");
+        }
+
+        function handleDeleteUser(idx) {
+            const u = state.users[idx];
+            if (confirm(`Hapus akun petugas ${u.nama}?`)) {
+                writeLog(`Menghapus akun petugas ${u.username}`);
+                state.users.splice(idx, 1);
+                saveDatabase();
+                renderUsersTable();
+                showToast("Akun dihapus.", "success");
+            }
+        }
+
+        // --- 17. BACKUP & RESTORE DB HANDLERS ---
+        function triggerBackupDownload() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state));
+            const downloadAnchor = document.createElement('a');
+            downloadAnchor.setAttribute("href", dataStr);
+            
+            const today = new Date().toISOString().substring(0, 10);
+            downloadAnchor.setAttribute("download", `BACKUP_DB_SPP_SMP_MUH_MOGA_${today}.json`);
+            document.body.appendChild(downloadAnchor);
+            downloadAnchor.click();
+            downloadAnchor.remove();
+
+            writeLog("Mengekspor & Mengunduh Cadangan Database (.json)");
+            showToast("Database berhasil diunduh. Simpan file ini di tempat aman!", "success");
+        }
+
+        function triggerRestoreUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            if (confirm("PENTING: Memulihkan database dari file backup akan menimpa seluruh data yang ada saat ini. Apakah Anda yakin ingin melanjutkan?")) {
+                const reader = new FileReader();
+                reader.onload = function(evt) {
+                    try {
+                        const parsed = JSON.parse(evt.target.result);
+                        if (parsed.siswaList && parsed.paymentHistory && parsed.users) {
+                            state = parsed;
+                            saveDatabase();
+                            writeLog("Sukses memulihkan database dari berkas cadangan");
+                            showToast("Database Berhasil Dipulihkan! Memuat ulang sistem...", "success");
+                            setTimeout(() => window.location.reload(), 1500);
+                        } else {
+                            showToast("Format berkas backup tidak valid!", "danger");
+                        }
+                    } catch(err) {
+                        showToast("Gagal membaca berkas JSON cadangan.", "danger");
+                    }
+                };
+                reader.readAsText(file);
+            }
+            e.target.value = ""; // reset input
+        }
+
+        // --- 18. AUDIT SECURITY LOGS TAB ---
+        function renderLogsTable() {
+            const container = document.getElementById('logs-table-body');
+            container.innerHTML = "";
+
+            if (state.logs.length === 0) {
+                container.innerHTML = `<tr><td colspan="4" class="p-4 text-center text-slate-400">Belum ada catatan aktivitas.</td></tr>`;
+            } else {
+                state.logs.forEach(l => {
+                    container.innerHTML += `
+                        <tr class="hover:bg-slate-50 text-xs">
+                            <td class="p-3 text-slate-400 font-semibold">${l.timestamp}</td>
+                            <td class="p-3 font-bold text-slate-800">${l.user}</td>
+                            <td class="p-3 text-slate-600">${l.action}</td>
+                            <td class="p-3"><span class="px-2 py-0.5 bg-slate-100 rounded text-[10px] font-mono text-slate-500">${l.ip}</span></td>
+                        </tr>
+                    `;
+                });
+            }
+        }
+
+        function clearActivityLogs() {
+            if(confirm("Apakah Anda yakin ingin mengosongkan seluruh riwayat Log Keamanan?")) {
+                state.logs = [{ timestamp: new Date().toLocaleString(), user: state.currentUser.nama, action: 'Membersihkan Log Aktivitas', ip: 'Sesi Aktif' }];
+                saveDatabase();
+                renderLogsTable();
+                showToast("Log dibersihkan.", "success");
+            }
+        }
+
+        // --- 19. QUICK SEARCH SYSTEM ---
+        function handleGlobalSearch(e) {
+            if (e.key === 'Enter') {
+                handleGlobalSearchButton();
+            }
+        }
+
+        function handleGlobalSearchButton() {
+            const query = document.getElementById('global-search-input').value.toLowerCase().trim();
+            if(!query) {
+                showToast("Masukkan kata kunci pencarian!", "info");
+                return;
+            }
+
+            // Route to Siswa tab and apply filter
+            switchTab('siswa');
+            document.getElementById('search-siswa-input').value = query;
+            renderSiswaTable();
+            showToast(`Menampilkan hasil pencarian untuk: "${query}"`, "success");
+        }
+
+        // --- 20. INITIAL LOAD TRIGGER ---
+        window.onload = function() {
+            initDatabase();
+        }
+    </script>
+</body>
+</html>
